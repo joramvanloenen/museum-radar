@@ -175,7 +175,7 @@
         "kind": "Contract notice"
       }
     ],
-    "updated_at": "2026-11-30T00:46:22+00:00",
+    "updated_at": "2026-11-30T06:45:06+00:00",
     "evidence": [
       {
         "date": "",
@@ -218,7 +218,7 @@
         "kind": "Contract notice"
       }
     ],
-    "updated_at": "2026-11-30T00:46:21+00:00",
+    "updated_at": "2026-11-30T06:45:04+00:00",
     "evidence": [
       {
         "date": "",
@@ -261,7 +261,7 @@
         "kind": "Contract notice"
       }
     ],
-    "updated_at": "2026-11-30T00:46:17+00:00",
+    "updated_at": "2026-11-30T06:44:59+00:00",
     "evidence": [
       {
         "date": "",
@@ -1911,6 +1911,48 @@
     ]
   },
   {
+    "id": "search-50493cd14a6420f0a1",
+    "title": "Florence Griswold Museum kicks off $6.1 million renovation",
+    "organization": "Museum expansion signals",
+    "country": "Worldwide",
+    "city": "",
+    "stage": "Pitch",
+    "score": 68,
+    "confidence": 62,
+    "currency": "EUR",
+    "deadline": null,
+    "procurement_window": "Investigate",
+    "summary": "Expanded gallery and exhibition spaces meant to bring in new audiences. A collections study and research center for visiting scholars, museum curators, and students dipping into the archives. “Pocket ...",
+    "fit_rationale": "Autonomous search matched museum / exhibition / interactive opportunity language.",
+    "pitch_angle": "Investigate the project owner, design team, funding and procurement route before outreach.",
+    "next_action": "Open the source and verify the project, owner and timing.",
+    "sample": false,
+    "verified": false,
+    "source_key": "search_pitch",
+    "external_id": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b74ca97476485f966d1a1689e7b&url=https%3a%2f%2fwww.courant.com%2f2026%2f11%2f15%2fflorence-griswold-museum-kicks-off-6-1-million-renovation%2f&c=3606326497825743432&mkt=en-us",
+    "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b74ca97476485f966d1a1689e7b&url=https%3a%2f%2fwww.courant.com%2f2026%2f11%2f15%2fflorence-griswold-museum-kicks-off-6-1-million-renovation%2f&c=3606326497825743432&mkt=en-us",
+    "source_label": "Museum expansion signals",
+    "documents": [
+      {
+        "title": "Florence Griswold Museum kicks off $6.1 million renovation",
+        "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b74ca97476485f966d1a1689e7b&url=https%3a%2f%2fwww.courant.com%2f2026%2f11%2f15%2fflorence-griswold-museum-kicks-off-6-1-million-renovation%2f&c=3606326497825743432&mkt=en-us",
+        "kind": "Source article"
+      }
+    ],
+    "updated_at": "2026-11-30T06:45:08+00:00",
+    "evidence": [
+      {
+        "date": "Sun, 15 Nov 2026",
+        "kind": "Web source",
+        "title": "Florence Griswold Museum kicks off $6.1 million renovation",
+        "detail": "Expanded gallery and exhibition spaces meant to bring in new audiences. A collections study and research center for visiting scholars, museum curators, and students dipping into the archives. “Pocket ...",
+        "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b74ca97476485f966d1a1689e7b&url=https%3a%2f%2fwww.courant.com%2f2026%2f11%2f15%2fflorence-griswold-museum-kicks-off-6-1-million-renovation%2f&c=3606326497825743432&mkt=en-us",
+        "source_label": "Museum expansion signals",
+        "strength": 62
+      }
+    ]
+  },
+  {
     "id": "search-1a4af023a90ea33118",
     "title": "Florence Griswold Museum kicks off $6.1 million renovation",
     "organization": "Museum expansion signals",
@@ -1947,6 +1989,90 @@
         "title": "Florence Griswold Museum kicks off $6.1 million renovation",
         "detail": "Expanded gallery and exhibition spaces meant to bring in new audiences. A collections study and research center for visiting scholars, museum curators, and students dipping into the archives. “Pocket ...",
         "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0cc760cfd040edac76fa7ee3501ae2&url=https%3a%2f%2fwww.courant.com%2f2026%2f11%2f15%2fflorence-griswold-museum-kicks-off-6-1-million-renovation%2f&c=3606326497825743432&mkt=en-us",
+        "source_label": "Museum expansion signals",
+        "strength": 62
+      }
+    ]
+  },
+  {
+    "id": "search-43944bc8402be299b0",
+    "title": "Florida Museum to reopen in November after major renovation, expansion",
+    "organization": "Museum expansion signals",
+    "country": "Worldwide",
+    "city": "",
+    "stage": "Pitch",
+    "score": 56,
+    "confidence": 62,
+    "currency": "EUR",
+    "deadline": null,
+    "procurement_window": "Investigate",
+    "summary": "The Florida Museum of Natural History plans to reopen its Ken and Linda McGurn Exhibition Hall to the public on Nov. 23 following a large-scale renovation and expansion project, according to a museum ...",
+    "fit_rationale": "Autonomous search matched museum / exhibition / interactive opportunity language.",
+    "pitch_angle": "Investigate the project owner, design team, funding and procurement route before outreach.",
+    "next_action": "Open the source and verify the project, owner and timing.",
+    "sample": false,
+    "verified": false,
+    "source_key": "search_pitch",
+    "external_id": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b74ca97476485f966d1a1689e7b&url=https%3a%2f%2fwww.msn.com%2fen-us%2ftravel%2fmuseums-and-galleries%2fflorida-museum-to-reopen-in-november-after-major-renovation-expansion%2far-AA2dhwtS&c=15852587499594007316&mkt=en-us",
+    "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b74ca97476485f966d1a1689e7b&url=https%3a%2f%2fwww.msn.com%2fen-us%2ftravel%2fmuseums-and-galleries%2fflorida-museum-to-reopen-in-november-after-major-renovation-expansion%2far-AA2dhwtS&c=15852587499594007316&mkt=en-us",
+    "source_label": "Museum expansion signals",
+    "documents": [
+      {
+        "title": "Florida Museum to reopen in November after major renovation, expansion",
+        "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b74ca97476485f966d1a1689e7b&url=https%3a%2f%2fwww.msn.com%2fen-us%2ftravel%2fmuseums-and-galleries%2fflorida-museum-to-reopen-in-november-after-major-renovation-expansion%2far-AA2dhwtS&c=15852587499594007316&mkt=en-us",
+        "kind": "Source article"
+      }
+    ],
+    "updated_at": "2026-11-30T06:45:08+00:00",
+    "evidence": [
+      {
+        "date": "Wed, 30 Sep 2026",
+        "kind": "Web source",
+        "title": "Florida Museum to reopen in November after major renovation, expansion",
+        "detail": "The Florida Museum of Natural History plans to reopen its Ken and Linda McGurn Exhibition Hall to the public on Nov. 23 following a large-scale renovation and expansion project, according to a museum ...",
+        "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b74ca97476485f966d1a1689e7b&url=https%3a%2f%2fwww.msn.com%2fen-us%2ftravel%2fmuseums-and-galleries%2fflorida-museum-to-reopen-in-november-after-major-renovation-expansion%2far-AA2dhwtS&c=15852587499594007316&mkt=en-us",
+        "source_label": "Museum expansion signals",
+        "strength": 62
+      }
+    ]
+  },
+  {
+    "id": "search-94858bae932c7d2b80",
+    "title": "Florida Museum to reopen in November after major renovation, expansion",
+    "organization": "Museum expansion signals",
+    "country": "Worldwide",
+    "city": "",
+    "stage": "Pitch",
+    "score": 56,
+    "confidence": 62,
+    "currency": "EUR",
+    "deadline": null,
+    "procurement_window": "Investigate",
+    "summary": "Add Yahoo as a preferred source to see more of our stories on Google. The Florida Museum of Natural History plans to reopen its Ken and Linda McGurn Exhibition Hall to the public on Nov. 23 following ...",
+    "fit_rationale": "Autonomous search matched museum / exhibition / interactive opportunity language.",
+    "pitch_angle": "Investigate the project owner, design team, funding and procurement route before outreach.",
+    "next_action": "Open the source and verify the project, owner and timing.",
+    "sample": false,
+    "verified": false,
+    "source_key": "search_pitch",
+    "external_id": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b74ca97476485f966d1a1689e7b&url=https%3a%2f%2fwww.yahoo.com%2fnews%2fscience%2farticles%2fflorida-museum-reopen-november-major-151401280.html&c=8905575700437874638&mkt=en-us",
+    "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b74ca97476485f966d1a1689e7b&url=https%3a%2f%2fwww.yahoo.com%2fnews%2fscience%2farticles%2fflorida-museum-reopen-november-major-151401280.html&c=8905575700437874638&mkt=en-us",
+    "source_label": "Museum expansion signals",
+    "documents": [
+      {
+        "title": "Florida Museum to reopen in November after major renovation, expansion",
+        "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b74ca97476485f966d1a1689e7b&url=https%3a%2f%2fwww.yahoo.com%2fnews%2fscience%2farticles%2fflorida-museum-reopen-november-major-151401280.html&c=8905575700437874638&mkt=en-us",
+        "kind": "Source article"
+      }
+    ],
+    "updated_at": "2026-11-30T06:45:08+00:00",
+    "evidence": [
+      {
+        "date": "Wed, 30 Sep 2026",
+        "kind": "Web source",
+        "title": "Florida Museum to reopen in November after major renovation, expansion",
+        "detail": "Add Yahoo as a preferred source to see more of our stories on Google. The Florida Museum of Natural History plans to reopen its Ken and Linda McGurn Exhibition Hall to the public on Nov. 23 following ...",
+        "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b74ca97476485f966d1a1689e7b&url=https%3a%2f%2fwww.yahoo.com%2fnews%2fscience%2farticles%2fflorida-museum-reopen-november-major-151401280.html&c=8905575700437874638&mkt=en-us",
         "source_label": "Museum expansion signals",
         "strength": 62
       }
@@ -12790,6 +12916,48 @@
     "verified": true
   },
   {
+    "id": "search-3f4abe48fcb4371c97",
+    "title": "Florence Griswold Museum kicks off $6.1 million renovation",
+    "organization": "Museum expansion signals",
+    "country": "Worldwide",
+    "city": "",
+    "stage": "Pitch",
+    "score": 48,
+    "confidence": 62,
+    "currency": "EUR",
+    "deadline": null,
+    "procurement_window": "Investigate",
+    "summary": "The Florence Griswold Museum in Old Lyme has launched a $6.1 million renovation of the Robert and Nancy Krieble Gallery.",
+    "fit_rationale": "Autonomous search matched museum / exhibition / interactive opportunity language.",
+    "pitch_angle": "Investigate the project owner, design team, funding and procurement route before outreach.",
+    "next_action": "Open the source and verify the project, owner and timing.",
+    "sample": false,
+    "verified": false,
+    "source_key": "search_pitch",
+    "external_id": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b74ca97476485f966d1a1689e7b&url=https%3a%2f%2fctmirror.org%2f2026%2f11%2f13%2fflorence-griswold-museum-renovation-old-lyme%2f&c=15306092026561800685&mkt=en-us",
+    "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b74ca97476485f966d1a1689e7b&url=https%3a%2f%2fctmirror.org%2f2026%2f11%2f13%2fflorence-griswold-museum-renovation-old-lyme%2f&c=15306092026561800685&mkt=en-us",
+    "source_label": "Museum expansion signals",
+    "documents": [
+      {
+        "title": "Florence Griswold Museum kicks off $6.1 million renovation",
+        "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b74ca97476485f966d1a1689e7b&url=https%3a%2f%2fctmirror.org%2f2026%2f11%2f13%2fflorence-griswold-museum-renovation-old-lyme%2f&c=15306092026561800685&mkt=en-us",
+        "kind": "Source article"
+      }
+    ],
+    "updated_at": "2026-11-30T06:45:08+00:00",
+    "evidence": [
+      {
+        "date": "Fri, 13 Nov 2026",
+        "kind": "Web source",
+        "title": "Florence Griswold Museum kicks off $6.1 million renovation",
+        "detail": "The Florence Griswold Museum in Old Lyme has launched a $6.1 million renovation of the Robert and Nancy Krieble Gallery.",
+        "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b74ca97476485f966d1a1689e7b&url=https%3a%2f%2fctmirror.org%2f2026%2f11%2f13%2fflorence-griswold-museum-renovation-old-lyme%2f&c=15306092026561800685&mkt=en-us",
+        "source_label": "Museum expansion signals",
+        "strength": 62
+      }
+    ]
+  },
+  {
     "id": "search-9f1565614fa16666f8",
     "title": "Florence Griswold Museum kicks off $6.1 million renovation",
     "organization": "Museum expansion signals",
@@ -13079,6 +13247,48 @@
         "detail": "The Longmont Museum is set to reopen October 17 following a major expansion that gives the facility 70% more public gallery space.",
         "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6ad39832a6ad48f0891bc8f6c8c6d0cd&url=https%3a%2f%2fwww.longmontleader.com%2flocal-news%2finside-longmont-museums-nearly-10m-expansion-12851684&c=8460159237135211109&mkt=en-us",
         "source_label": "Museum expansion signals",
+        "strength": 62
+      }
+    ]
+  },
+  {
+    "id": "search-645b73b4586a9fdd5a",
+    "title": "Cultural Heritage @home",
+    "organization": "EU cultural heritage funding",
+    "country": "Europe",
+    "city": "",
+    "stage": "Signal",
+    "score": 40,
+    "confidence": 62,
+    "currency": "EUR",
+    "deadline": null,
+    "procurement_window": "Investigate",
+    "summary": "Museums, opera houses and tourist attractions across Europe and the world are making more and more content available online to make the self-isolation and social distancing more enjoyable and relaxing ...",
+    "fit_rationale": "Autonomous search matched museum / exhibition / interactive opportunity language.",
+    "pitch_angle": "Investigate the project owner, design team, funding and procurement route before outreach.",
+    "next_action": "Open the source and verify the project, owner and timing.",
+    "sample": false,
+    "verified": false,
+    "source_key": "search_pitch",
+    "external_id": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b758c424ae5bffb83fcfb26e4e7&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2fcultural-heritage-home&c=8716852889646728280&mkt=en-us",
+    "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b758c424ae5bffb83fcfb26e4e7&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2fcultural-heritage-home&c=8716852889646728280&mkt=en-us",
+    "source_label": "EU cultural heritage funding",
+    "documents": [
+      {
+        "title": "Cultural Heritage @home",
+        "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b758c424ae5bffb83fcfb26e4e7&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2fcultural-heritage-home&c=8716852889646728280&mkt=en-us",
+        "kind": "Source article"
+      }
+    ],
+    "updated_at": "2026-11-30T06:45:09+00:00",
+    "evidence": [
+      {
+        "date": "Tue, 31 Mar 2020",
+        "kind": "Web source",
+        "title": "Cultural Heritage @home",
+        "detail": "Museums, opera houses and tourist attractions across Europe and the world are making more and more content available online to make the self-isolation and social distancing more enjoyable and relaxing ...",
+        "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b758c424ae5bffb83fcfb26e4e7&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2fcultural-heritage-home&c=8716852889646728280&mkt=en-us",
+        "source_label": "EU cultural heritage funding",
         "strength": 62
       }
     ]
@@ -20445,6 +20655,90 @@
     "verified": true
   },
   {
+    "id": "search-b1119ddb5d91c2762f",
+    "title": "Creative Europe MEDIA — Supporting a holistic European audiovisual policy",
+    "organization": "EU cultural heritage funding",
+    "country": "Europe",
+    "city": "",
+    "stage": "Signal",
+    "score": 38,
+    "confidence": 62,
+    "currency": "EUR",
+    "deadline": null,
+    "procurement_window": "Investigate",
+    "summary": "A common European approach to the main audiovisual policy issues is essential for the consolidation of a European audiovisual single market. The MEDIA programme aims to promote a holistic European ...",
+    "fit_rationale": "Autonomous search matched museum / exhibition / interactive opportunity language.",
+    "pitch_angle": "Investigate the project owner, design team, funding and procurement route before outreach.",
+    "next_action": "Open the source and verify the project, owner and timing.",
+    "sample": false,
+    "verified": false,
+    "source_key": "search_pitch",
+    "external_id": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b758c424ae5bffb83fcfb26e4e7&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fpolicies%2feuropean-audiovisual-policy&c=4259109061630646753&mkt=en-us",
+    "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b758c424ae5bffb83fcfb26e4e7&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fpolicies%2feuropean-audiovisual-policy&c=4259109061630646753&mkt=en-us",
+    "source_label": "EU cultural heritage funding",
+    "documents": [
+      {
+        "title": "Creative Europe MEDIA — Supporting a holistic European audiovisual policy",
+        "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b758c424ae5bffb83fcfb26e4e7&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fpolicies%2feuropean-audiovisual-policy&c=4259109061630646753&mkt=en-us",
+        "kind": "Source article"
+      }
+    ],
+    "updated_at": "2026-11-30T06:45:09+00:00",
+    "evidence": [
+      {
+        "date": "Sun, 21 Jun 2026",
+        "kind": "Web source",
+        "title": "Creative Europe MEDIA — Supporting a holistic European audiovisual policy",
+        "detail": "A common European approach to the main audiovisual policy issues is essential for the consolidation of a European audiovisual single market. The MEDIA programme aims to promote a holistic European ...",
+        "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b758c424ae5bffb83fcfb26e4e7&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fpolicies%2feuropean-audiovisual-policy&c=4259109061630646753&mkt=en-us",
+        "source_label": "EU cultural heritage funding",
+        "strength": 62
+      }
+    ]
+  },
+  {
+    "id": "search-8212d7fad873f6a918",
+    "title": "3D-4CH offers new funding opportunities for hands-on training in 3D cultural heritage",
+    "organization": "EU cultural heritage funding",
+    "country": "Europe",
+    "city": "",
+    "stage": "Pitch",
+    "score": 38,
+    "confidence": 62,
+    "currency": "EUR",
+    "deadline": null,
+    "procurement_window": "Investigate",
+    "summary": "The EU-funded 3D-4CH project is supporting the development of practical digital skills in Europe's cultural heritage sector through a new Training Synergy Call, offering up to six grants of €5,000 ...",
+    "fit_rationale": "Autonomous search matched museum / exhibition / interactive opportunity language.",
+    "pitch_angle": "Investigate the project owner, design team, funding and procurement route before outreach.",
+    "next_action": "Open the source and verify the project, owner and timing.",
+    "sample": false,
+    "verified": false,
+    "source_key": "search_pitch",
+    "external_id": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b758c424ae5bffb83fcfb26e4e7&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
+    "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b758c424ae5bffb83fcfb26e4e7&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
+    "source_label": "EU cultural heritage funding",
+    "documents": [
+      {
+        "title": "3D-4CH offers new funding opportunities for hands-on training in 3D cultural heritage",
+        "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b758c424ae5bffb83fcfb26e4e7&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
+        "kind": "Budget / funding"
+      }
+    ],
+    "updated_at": "2026-11-30T06:45:09+00:00",
+    "evidence": [
+      {
+        "date": "Thu, 15 Oct 2026",
+        "kind": "Web source",
+        "title": "3D-4CH offers new funding opportunities for hands-on training in 3D cultural heritage",
+        "detail": "The EU-funded 3D-4CH project is supporting the development of practical digital skills in Europe's cultural heritage sector through a new Training Synergy Call, offering up to six grants of €5,000 ...",
+        "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0d1b758c424ae5bffb83fcfb26e4e7&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
+        "source_label": "EU cultural heritage funding",
+        "strength": 62
+      }
+    ]
+  },
+  {
     "id": "search-63054eeab92b442fb3",
     "title": "Creative Europe MEDIA — Supporting a holistic European audiovisual policy",
     "organization": "EU cultural heritage funding",
@@ -21027,300 +21321,6 @@
         "title": "3D-4CH offers new funding opportunities for hands-on training in 3D cultural heritage",
         "detail": "The EU-funded 3D-4CH project is supporting the development of practical digital skills in Europe's cultural heritage sector through a new Training Synergy Call, offering up to six grants of €5,000 ...",
         "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0ac8946fa6499492e1eddf3d66cb22&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
-        "source_label": "EU cultural heritage funding",
-        "strength": 62
-      }
-    ]
-  },
-  {
-    "id": "search-df564845c23d56a0ff",
-    "title": "Creative Europe MEDIA — Supporting a holistic European audiovisual policy",
-    "organization": "EU cultural heritage funding",
-    "country": "Europe",
-    "city": "",
-    "stage": "Signal",
-    "score": 38,
-    "confidence": 62,
-    "currency": "EUR",
-    "deadline": null,
-    "procurement_window": "Investigate",
-    "summary": "A common European approach to the main audiovisual policy issues is essential for the consolidation of a European audiovisual single market. The MEDIA programme aims to promote a holistic European ...",
-    "fit_rationale": "Autonomous search matched museum / exhibition / interactive opportunity language.",
-    "pitch_angle": "Investigate the project owner, design team, funding and procurement route before outreach.",
-    "next_action": "Open the source and verify the project, owner and timing.",
-    "sample": false,
-    "verified": false,
-    "source_key": "search_pitch",
-    "external_id": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0a7546073241e684e92c8aacff3864&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fpolicies%2feuropean-audiovisual-policy&c=4259109061630646753&mkt=en-us",
-    "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0a7546073241e684e92c8aacff3864&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fpolicies%2feuropean-audiovisual-policy&c=4259109061630646753&mkt=en-us",
-    "source_label": "EU cultural heritage funding",
-    "documents": [
-      {
-        "title": "Creative Europe MEDIA — Supporting a holistic European audiovisual policy",
-        "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0a7546073241e684e92c8aacff3864&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fpolicies%2feuropean-audiovisual-policy&c=4259109061630646753&mkt=en-us",
-        "kind": "Source article"
-      }
-    ],
-    "updated_at": "2026-11-28T06:31:35+00:00",
-    "evidence": [
-      {
-        "date": "Sun, 21 Jun 2026",
-        "kind": "Web source",
-        "title": "Creative Europe MEDIA — Supporting a holistic European audiovisual policy",
-        "detail": "A common European approach to the main audiovisual policy issues is essential for the consolidation of a European audiovisual single market. The MEDIA programme aims to promote a holistic European ...",
-        "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0a7546073241e684e92c8aacff3864&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fpolicies%2feuropean-audiovisual-policy&c=4259109061630646753&mkt=en-us",
-        "source_label": "EU cultural heritage funding",
-        "strength": 62
-      }
-    ]
-  },
-  {
-    "id": "search-d08afc729f76d1a5dd",
-    "title": "3D-4CH offers new funding opportunities for hands-on training in 3D cultural heritage",
-    "organization": "EU cultural heritage funding",
-    "country": "Europe",
-    "city": "",
-    "stage": "Pitch",
-    "score": 38,
-    "confidence": 62,
-    "currency": "EUR",
-    "deadline": null,
-    "procurement_window": "Investigate",
-    "summary": "The EU-funded 3D-4CH project is supporting the development of practical digital skills in Europe's cultural heritage sector through a new Training Synergy Call, offering up to six grants of €5,000 ...",
-    "fit_rationale": "Autonomous search matched museum / exhibition / interactive opportunity language.",
-    "pitch_angle": "Investigate the project owner, design team, funding and procurement route before outreach.",
-    "next_action": "Open the source and verify the project, owner and timing.",
-    "sample": false,
-    "verified": false,
-    "source_key": "search_pitch",
-    "external_id": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0a7546073241e684e92c8aacff3864&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
-    "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0a7546073241e684e92c8aacff3864&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
-    "source_label": "EU cultural heritage funding",
-    "documents": [
-      {
-        "title": "3D-4CH offers new funding opportunities for hands-on training in 3D cultural heritage",
-        "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0a7546073241e684e92c8aacff3864&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
-        "kind": "Budget / funding"
-      }
-    ],
-    "updated_at": "2026-11-28T06:31:35+00:00",
-    "evidence": [
-      {
-        "date": "Thu, 15 Oct 2026",
-        "kind": "Web source",
-        "title": "3D-4CH offers new funding opportunities for hands-on training in 3D cultural heritage",
-        "detail": "The EU-funded 3D-4CH project is supporting the development of practical digital skills in Europe's cultural heritage sector through a new Training Synergy Call, offering up to six grants of €5,000 ...",
-        "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0a7546073241e684e92c8aacff3864&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
-        "source_label": "EU cultural heritage funding",
-        "strength": 62
-      }
-    ]
-  },
-  {
-    "id": "search-2109067792a991d365",
-    "title": "3D-4CH offers new funding opportunities for hands-on training in 3D cultural heritage",
-    "organization": "EU cultural heritage funding",
-    "country": "Europe",
-    "city": "",
-    "stage": "Pitch",
-    "score": 38,
-    "confidence": 62,
-    "currency": "EUR",
-    "deadline": null,
-    "procurement_window": "Investigate",
-    "summary": "The EU-funded 3D-4CH project is supporting the development of practical digital skills in Europe's cultural heritage sector through a new Training Synergy Call, offering up to six grants of €5,000 ...",
-    "fit_rationale": "Autonomous search matched museum / exhibition / interactive opportunity language.",
-    "pitch_angle": "Investigate the project owner, design team, funding and procurement route before outreach.",
-    "next_action": "Open the source and verify the project, owner and timing.",
-    "sample": false,
-    "verified": false,
-    "source_key": "search_pitch",
-    "external_id": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0a22fe849947f7bad6ed81cb4fead4&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
-    "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0a22fe849947f7bad6ed81cb4fead4&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
-    "source_label": "EU cultural heritage funding",
-    "documents": [
-      {
-        "title": "3D-4CH offers new funding opportunities for hands-on training in 3D cultural heritage",
-        "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0a22fe849947f7bad6ed81cb4fead4&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
-        "kind": "Budget / funding"
-      }
-    ],
-    "updated_at": "2026-11-28T00:40:30+00:00",
-    "evidence": [
-      {
-        "date": "Thu, 15 Oct 2026",
-        "kind": "Web source",
-        "title": "3D-4CH offers new funding opportunities for hands-on training in 3D cultural heritage",
-        "detail": "The EU-funded 3D-4CH project is supporting the development of practical digital skills in Europe's cultural heritage sector through a new Training Synergy Call, offering up to six grants of €5,000 ...",
-        "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0a22fe849947f7bad6ed81cb4fead4&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
-        "source_label": "EU cultural heritage funding",
-        "strength": 62
-      }
-    ]
-  },
-  {
-    "id": "search-9974df265b6099e350",
-    "title": "3D-4CH offers new funding opportunities for hands-on training in 3D cultural heritage",
-    "organization": "EU cultural heritage funding",
-    "country": "Europe",
-    "city": "",
-    "stage": "Pitch",
-    "score": 38,
-    "confidence": 62,
-    "currency": "EUR",
-    "deadline": null,
-    "procurement_window": "Investigate",
-    "summary": "The EU-funded 3D-4CH project is supporting the development of practical digital skills in Europe's cultural heritage sector through a new Training Synergy Call, offering up to six grants of €5,000 ...",
-    "fit_rationale": "Autonomous search matched museum / exhibition / interactive opportunity language.",
-    "pitch_angle": "Investigate the project owner, design team, funding and procurement route before outreach.",
-    "next_action": "Open the source and verify the project, owner and timing.",
-    "sample": false,
-    "verified": false,
-    "source_key": "search_pitch",
-    "external_id": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b09cb10f18841618ebb822e469fdd78&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
-    "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b09cb10f18841618ebb822e469fdd78&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
-    "source_label": "EU cultural heritage funding",
-    "documents": [
-      {
-        "title": "3D-4CH offers new funding opportunities for hands-on training in 3D cultural heritage",
-        "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b09cb10f18841618ebb822e469fdd78&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
-        "kind": "Budget / funding"
-      }
-    ],
-    "updated_at": "2026-11-27T18:25:20+00:00",
-    "evidence": [
-      {
-        "date": "Thu, 15 Oct 2026",
-        "kind": "Web source",
-        "title": "3D-4CH offers new funding opportunities for hands-on training in 3D cultural heritage",
-        "detail": "The EU-funded 3D-4CH project is supporting the development of practical digital skills in Europe's cultural heritage sector through a new Training Synergy Call, offering up to six grants of €5,000 ...",
-        "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b09cb10f18841618ebb822e469fdd78&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
-        "source_label": "EU cultural heritage funding",
-        "strength": 62
-      }
-    ]
-  },
-  {
-    "id": "search-a610c446f77aecc265",
-    "title": "3D-4CH offers new funding opportunities for hands-on training in 3D cultural heritage",
-    "organization": "EU cultural heritage funding",
-    "country": "Europe",
-    "city": "",
-    "stage": "Pitch",
-    "score": 38,
-    "confidence": 62,
-    "currency": "EUR",
-    "deadline": null,
-    "procurement_window": "Investigate",
-    "summary": "The EU-funded 3D-4CH project is supporting the development of practical digital skills in Europe's cultural heritage sector through a new Training Synergy Call, offering up to six grants of €5,000 ...",
-    "fit_rationale": "Autonomous search matched museum / exhibition / interactive opportunity language.",
-    "pitch_angle": "Investigate the project owner, design team, funding and procurement route before outreach.",
-    "next_action": "Open the source and verify the project, owner and timing.",
-    "sample": false,
-    "verified": false,
-    "source_key": "search_pitch",
-    "external_id": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0977c5b7c94f32afe4655439e6976c&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
-    "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0977c5b7c94f32afe4655439e6976c&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
-    "source_label": "EU cultural heritage funding",
-    "documents": [
-      {
-        "title": "3D-4CH offers new funding opportunities for hands-on training in 3D cultural heritage",
-        "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0977c5b7c94f32afe4655439e6976c&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
-        "kind": "Budget / funding"
-      }
-    ],
-    "updated_at": "2026-11-27T12:29:57+00:00",
-    "evidence": [
-      {
-        "date": "Thu, 15 Oct 2026",
-        "kind": "Web source",
-        "title": "3D-4CH offers new funding opportunities for hands-on training in 3D cultural heritage",
-        "detail": "The EU-funded 3D-4CH project is supporting the development of practical digital skills in Europe's cultural heritage sector through a new Training Synergy Call, offering up to six grants of €5,000 ...",
-        "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0977c5b7c94f32afe4655439e6976c&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
-        "source_label": "EU cultural heritage funding",
-        "strength": 62
-      }
-    ]
-  },
-  {
-    "id": "search-ae5cd4f041e24e8a24",
-    "title": "3D-4CH offers new funding opportunities for hands-on training in 3D cultural heritage",
-    "organization": "EU cultural heritage funding",
-    "country": "Europe",
-    "city": "",
-    "stage": "Pitch",
-    "score": 38,
-    "confidence": 62,
-    "currency": "EUR",
-    "deadline": null,
-    "procurement_window": "Investigate",
-    "summary": "The EU-funded 3D-4CH project is supporting the development of practical digital skills in Europe's cultural heritage sector through a new Training Synergy Call, offering up to six grants of €5,000 ...",
-    "fit_rationale": "Autonomous search matched museum / exhibition / interactive opportunity language.",
-    "pitch_angle": "Investigate the project owner, design team, funding and procurement route before outreach.",
-    "next_action": "Open the source and verify the project, owner and timing.",
-    "sample": false,
-    "verified": false,
-    "source_key": "search_pitch",
-    "external_id": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b09247574ce4fd8815d01b1577dd400&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
-    "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b09247574ce4fd8815d01b1577dd400&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
-    "source_label": "EU cultural heritage funding",
-    "documents": [
-      {
-        "title": "3D-4CH offers new funding opportunities for hands-on training in 3D cultural heritage",
-        "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b09247574ce4fd8815d01b1577dd400&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
-        "kind": "Budget / funding"
-      }
-    ],
-    "updated_at": "2026-11-27T06:34:30+00:00",
-    "evidence": [
-      {
-        "date": "Thu, 15 Oct 2026",
-        "kind": "Web source",
-        "title": "3D-4CH offers new funding opportunities for hands-on training in 3D cultural heritage",
-        "detail": "The EU-funded 3D-4CH project is supporting the development of practical digital skills in Europe's cultural heritage sector through a new Training Synergy Call, offering up to six grants of €5,000 ...",
-        "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b09247574ce4fd8815d01b1577dd400&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
-        "source_label": "EU cultural heritage funding",
-        "strength": 62
-      }
-    ]
-  },
-  {
-    "id": "search-6c8c830d720a6b6f43",
-    "title": "3D-4CH offers new funding opportunities for hands-on training in 3D cultural heritage",
-    "organization": "EU cultural heritage funding",
-    "country": "Europe",
-    "city": "",
-    "stage": "Pitch",
-    "score": 38,
-    "confidence": 62,
-    "currency": "EUR",
-    "deadline": null,
-    "procurement_window": "Investigate",
-    "summary": "The EU-funded 3D-4CH project is supporting the development of practical digital skills in Europe's cultural heritage sector through a new Training Synergy Call, offering up to six grants of €5,000 ...",
-    "fit_rationale": "Autonomous search matched museum / exhibition / interactive opportunity language.",
-    "pitch_angle": "Investigate the project owner, design team, funding and procurement route before outreach.",
-    "next_action": "Open the source and verify the project, owner and timing.",
-    "sample": false,
-    "verified": false,
-    "source_key": "search_pitch",
-    "external_id": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b08d20148574333a73622722bd1f40b&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
-    "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b08d20148574333a73622722bd1f40b&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
-    "source_label": "EU cultural heritage funding",
-    "documents": [
-      {
-        "title": "3D-4CH offers new funding opportunities for hands-on training in 3D cultural heritage",
-        "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b08d20148574333a73622722bd1f40b&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
-        "kind": "Budget / funding"
-      }
-    ],
-    "updated_at": "2026-11-27T00:42:41+00:00",
-    "evidence": [
-      {
-        "date": "Thu, 15 Oct 2026",
-        "kind": "Web source",
-        "title": "3D-4CH offers new funding opportunities for hands-on training in 3D cultural heritage",
-        "detail": "The EU-funded 3D-4CH project is supporting the development of practical digital skills in Europe's cultural heritage sector through a new Training Synergy Call, offering up to six grants of €5,000 ...",
-        "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b08d20148574333a73622722bd1f40b&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2f3d-4ch-offers-new-funding-opportunities-hands-training-3d-cultural-heritage&c=15881814407328551254&mkt=en-us",
         "source_label": "EU cultural heritage funding",
         "strength": 62
       }

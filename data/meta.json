@@ -1,9 +1,9 @@
 {
   "status": "GitHub Actions scout",
-  "generated_at": "2026-11-30T18:28:01+00:00",
-  "last_scan_at": "2026-11-30T18:28:01+00:00",
+  "generated_at": "2026-12-01T00:59:31+00:00",
+  "last_scan_at": "2026-12-01T00:59:31+00:00",
   "last_scan_found": 8,
   "last_scan_relevant": 8,
   "total_opportunities": 500,
-  "last_error": ""
+  "last_error": "Search Exhibition designer appointments: not well-formed (invalid token): line 1, column 41 | Search Museum supplier pages: not well-formed (invalid token): line 1, column 41 | Search Singapore Science Centre exhibits: not well-formed (invalid token): line 1, column 41 | Search India science museum immersive: not well-formed (invalid token): line 1, column 41 | Search Delta museum AV: not well-formed (invalid token): line 1, column 41 | Search ProContract museum immersive: not well-formed (invalid token): line 1, column 41"
 }

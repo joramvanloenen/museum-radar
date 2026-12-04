@@ -1,9 +1,9 @@
 {
   "status": "GitHub Actions scout",
-  "generated_at": "2026-12-03T07:45:32+00:00",
-  "last_scan_at": "2026-12-03T07:45:32+00:00",
-  "last_scan_found": 9,
-  "last_scan_relevant": 9,
+  "generated_at": "2026-12-04T08:01:43+00:00",
+  "last_scan_at": "2026-12-04T08:01:43+00:00",
+  "last_scan_found": 10,
+  "last_scan_relevant": 10,
   "total_opportunities": 500,
-  "last_error": ""
+  "last_error": "Search Museum tenders: not well-formed (invalid token): line 1, column 41 | Search Museum digital tenders: not well-formed (invalid token): line 1, column 41 | Search Museum planning applications: not well-formed (invalid token): line 1, column 41 | Search Museum annual reports future projects: not well-formed (invalid token): line 1, column 41 | Search German future projects: not well-formed (invalid token): line 1, column 41 | Search Dutch future projects: not well-formed (invalid token): line 1, column 41"
 }

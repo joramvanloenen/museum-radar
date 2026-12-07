@@ -175,7 +175,7 @@
         "kind": "Contract notice"
       }
     ],
-    "updated_at": "2026-12-06T20:41:17+00:00",
+    "updated_at": "2026-12-07T08:30:46+00:00",
     "evidence": [
       {
         "date": "",
@@ -218,7 +218,7 @@
         "kind": "Contract notice"
       }
     ],
-    "updated_at": "2026-12-06T20:41:15+00:00",
+    "updated_at": "2026-12-07T08:30:44+00:00",
     "evidence": [
       {
         "date": "",
@@ -261,7 +261,7 @@
         "kind": "Contract notice"
       }
     ],
-    "updated_at": "2026-12-06T20:41:12+00:00",
+    "updated_at": "2026-12-07T08:30:41+00:00",
     "evidence": [
       {
         "date": "",
@@ -1953,6 +1953,48 @@
     ]
   },
   {
+    "id": "search-04d53d2d7e108b4c28",
+    "title": "Florence Griswold Museum kicks off $6.1 million renovation",
+    "organization": "Museum expansion signals",
+    "country": "Worldwide",
+    "city": "",
+    "stage": "Pitch",
+    "score": 68,
+    "confidence": 62,
+    "currency": "EUR",
+    "deadline": null,
+    "procurement_window": "Investigate",
+    "summary": "Expanded gallery and exhibition spaces meant to bring in new audiences. A collections study and research center for visiting scholars, museum curators, and students dipping into the archives. “Pocket ...",
+    "fit_rationale": "Autonomous search matched museum / exhibition / interactive opportunity language.",
+    "pitch_angle": "Investigate the project owner, design team, funding and procurement route before outreach.",
+    "next_action": "Open the source and verify the project, owner and timing.",
+    "sample": false,
+    "verified": false,
+    "source_key": "search_pitch",
+    "external_id": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b166eb89433469daca6383354ef4afc&url=https%3a%2f%2fwww.courant.com%2f2026%2f11%2f15%2fflorence-griswold-museum-kicks-off-6-1-million-renovation%2f&c=3606326497825743432&mkt=en-us",
+    "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b166eb89433469daca6383354ef4afc&url=https%3a%2f%2fwww.courant.com%2f2026%2f11%2f15%2fflorence-griswold-museum-kicks-off-6-1-million-renovation%2f&c=3606326497825743432&mkt=en-us",
+    "source_label": "Museum expansion signals",
+    "documents": [
+      {
+        "title": "Florence Griswold Museum kicks off $6.1 million renovation",
+        "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b166eb89433469daca6383354ef4afc&url=https%3a%2f%2fwww.courant.com%2f2026%2f11%2f15%2fflorence-griswold-museum-kicks-off-6-1-million-renovation%2f&c=3606326497825743432&mkt=en-us",
+        "kind": "Source article"
+      }
+    ],
+    "updated_at": "2026-12-07T08:30:48+00:00",
+    "evidence": [
+      {
+        "date": "Sun, 15 Nov 2026",
+        "kind": "Web source",
+        "title": "Florence Griswold Museum kicks off $6.1 million renovation",
+        "detail": "Expanded gallery and exhibition spaces meant to bring in new audiences. A collections study and research center for visiting scholars, museum curators, and students dipping into the archives. “Pocket ...",
+        "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b166eb89433469daca6383354ef4afc&url=https%3a%2f%2fwww.courant.com%2f2026%2f11%2f15%2fflorence-griswold-museum-kicks-off-6-1-million-renovation%2f&c=3606326497825743432&mkt=en-us",
+        "source_label": "Museum expansion signals",
+        "strength": 62
+      }
+    ]
+  },
+  {
     "id": "search-5d726277b04a85fee2",
     "title": "Florence Griswold Museum kicks off $6.1 million renovation",
     "organization": "Museum expansion signals",
@@ -2325,6 +2367,48 @@
         "title": "Florence Griswold Museum kicks off $6.1 million renovation",
         "detail": "Expanded gallery and exhibition spaces meant to bring in new audiences. A collections study and research center for visiting scholars, museum curators, and students dipping into the archives. “Pocket ...",
         "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0cc760cfd040edac76fa7ee3501ae2&url=https%3a%2f%2fwww.courant.com%2f2026%2f11%2f15%2fflorence-griswold-museum-kicks-off-6-1-million-renovation%2f&c=3606326497825743432&mkt=en-us",
+        "source_label": "Museum expansion signals",
+        "strength": 62
+      }
+    ]
+  },
+  {
+    "id": "search-e67fc7f147f8fb4a49",
+    "title": "Florida Museum to reopen in November after major renovation, expansion",
+    "organization": "Museum expansion signals",
+    "country": "Worldwide",
+    "city": "",
+    "stage": "Pitch",
+    "score": 56,
+    "confidence": 62,
+    "currency": "EUR",
+    "deadline": null,
+    "procurement_window": "Investigate",
+    "summary": "The Florida Museum of Natural History plans to reopen its Ken and Linda McGurn Exhibition Hall to the public on Nov. 23 following a large-scale renovation and expansion project, according to a museum ...",
+    "fit_rationale": "Autonomous search matched museum / exhibition / interactive opportunity language.",
+    "pitch_angle": "Investigate the project owner, design team, funding and procurement route before outreach.",
+    "next_action": "Open the source and verify the project, owner and timing.",
+    "sample": false,
+    "verified": false,
+    "source_key": "search_pitch",
+    "external_id": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b166eb89433469daca6383354ef4afc&url=https%3a%2f%2fwww.msn.com%2fen-us%2ftravel%2fmuseums-and-galleries%2fflorida-museum-to-reopen-in-november-after-major-renovation-expansion%2far-AA2dhwtS&c=15852587499594007316&mkt=en-us",
+    "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b166eb89433469daca6383354ef4afc&url=https%3a%2f%2fwww.msn.com%2fen-us%2ftravel%2fmuseums-and-galleries%2fflorida-museum-to-reopen-in-november-after-major-renovation-expansion%2far-AA2dhwtS&c=15852587499594007316&mkt=en-us",
+    "source_label": "Museum expansion signals",
+    "documents": [
+      {
+        "title": "Florida Museum to reopen in November after major renovation, expansion",
+        "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b166eb89433469daca6383354ef4afc&url=https%3a%2f%2fwww.msn.com%2fen-us%2ftravel%2fmuseums-and-galleries%2fflorida-museum-to-reopen-in-november-after-major-renovation-expansion%2far-AA2dhwtS&c=15852587499594007316&mkt=en-us",
+        "kind": "Source article"
+      }
+    ],
+    "updated_at": "2026-12-07T08:30:48+00:00",
+    "evidence": [
+      {
+        "date": "Wed, 30 Sep 2026",
+        "kind": "Web source",
+        "title": "Florida Museum to reopen in November after major renovation, expansion",
+        "detail": "The Florida Museum of Natural History plans to reopen its Ken and Linda McGurn Exhibition Hall to the public on Nov. 23 following a large-scale renovation and expansion project, according to a museum ...",
+        "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b166eb89433469daca6383354ef4afc&url=https%3a%2f%2fwww.msn.com%2fen-us%2ftravel%2fmuseums-and-galleries%2fflorida-museum-to-reopen-in-november-after-major-renovation-expansion%2far-AA2dhwtS&c=15852587499594007316&mkt=en-us",
         "source_label": "Museum expansion signals",
         "strength": 62
       }
@@ -14008,6 +14092,48 @@
     "verified": true
   },
   {
+    "id": "search-4cd5e2950847bcefc4",
+    "title": "Florence Griswold Museum kicks off $6.1 million renovation",
+    "organization": "Museum expansion signals",
+    "country": "Worldwide",
+    "city": "",
+    "stage": "Pitch",
+    "score": 48,
+    "confidence": 62,
+    "currency": "EUR",
+    "deadline": null,
+    "procurement_window": "Investigate",
+    "summary": "The Florence Griswold Museum in Old Lyme has launched a $6.1 million renovation of the Robert and Nancy Krieble Gallery.",
+    "fit_rationale": "Autonomous search matched museum / exhibition / interactive opportunity language.",
+    "pitch_angle": "Investigate the project owner, design team, funding and procurement route before outreach.",
+    "next_action": "Open the source and verify the project, owner and timing.",
+    "sample": false,
+    "verified": false,
+    "source_key": "search_pitch",
+    "external_id": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b166eb89433469daca6383354ef4afc&url=https%3a%2f%2fctmirror.org%2f2026%2f11%2f13%2fflorence-griswold-museum-renovation-old-lyme%2f&c=15306092026561800685&mkt=en-us",
+    "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b166eb89433469daca6383354ef4afc&url=https%3a%2f%2fctmirror.org%2f2026%2f11%2f13%2fflorence-griswold-museum-renovation-old-lyme%2f&c=15306092026561800685&mkt=en-us",
+    "source_label": "Museum expansion signals",
+    "documents": [
+      {
+        "title": "Florence Griswold Museum kicks off $6.1 million renovation",
+        "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b166eb89433469daca6383354ef4afc&url=https%3a%2f%2fctmirror.org%2f2026%2f11%2f13%2fflorence-griswold-museum-renovation-old-lyme%2f&c=15306092026561800685&mkt=en-us",
+        "kind": "Source article"
+      }
+    ],
+    "updated_at": "2026-12-07T08:30:48+00:00",
+    "evidence": [
+      {
+        "date": "Fri, 13 Nov 2026",
+        "kind": "Web source",
+        "title": "Florence Griswold Museum kicks off $6.1 million renovation",
+        "detail": "The Florence Griswold Museum in Old Lyme has launched a $6.1 million renovation of the Robert and Nancy Krieble Gallery.",
+        "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b166eb89433469daca6383354ef4afc&url=https%3a%2f%2fctmirror.org%2f2026%2f11%2f13%2fflorence-griswold-museum-renovation-old-lyme%2f&c=15306092026561800685&mkt=en-us",
+        "source_label": "Museum expansion signals",
+        "strength": 62
+      }
+    ]
+  },
+  {
     "id": "search-df61494d93f01815e1",
     "title": "Florence Griswold Museum kicks off $6.1 million renovation",
     "organization": "Museum expansion signals",
@@ -14758,6 +14884,48 @@
         "title": "Inside Longmont Museum’s Nearly $10M Expansion",
         "detail": "The Longmont Museum is set to reopen October 17 following a major expansion that gives the facility 70% more public gallery space.",
         "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6ad39832a6ad48f0891bc8f6c8c6d0cd&url=https%3a%2f%2fwww.longmontleader.com%2flocal-news%2finside-longmont-museums-nearly-10m-expansion-12851684&c=8460159237135211109&mkt=en-us",
+        "source_label": "Museum expansion signals",
+        "strength": 62
+      }
+    ]
+  },
+  {
+    "id": "search-78bd538e0d95bd994d",
+    "title": "ICA Miami Appoints Gensler to Design Second Museum Building in Miami Design District",
+    "organization": "Museum expansion signals",
+    "country": "Worldwide",
+    "city": "",
+    "stage": "Pitch",
+    "score": 44,
+    "confidence": 62,
+    "currency": "EUR",
+    "deadline": null,
+    "procurement_window": "Investigate",
+    "summary": "The Institute of Contemporary Art, Miami (ICA Miami) has appointed Gensler to lead the renovation and expansion of its second building in Miami's Design District, with the project scheduled to open in ...",
+    "fit_rationale": "Autonomous search matched museum / exhibition / interactive opportunity language.",
+    "pitch_angle": "Investigate the project owner, design team, funding and procurement route before outreach.",
+    "next_action": "Open the source and verify the project, owner and timing.",
+    "sample": false,
+    "verified": false,
+    "source_key": "search_pitch",
+    "external_id": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b166eb89433469daca6383354ef4afc&url=https%3a%2f%2fwww.archdaily.com%2f1188272%2fica-miami-appoints-gensler-to-design-second-museum-building-in-miami-design-district&c=11590935494597735950&mkt=en-us",
+    "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b166eb89433469daca6383354ef4afc&url=https%3a%2f%2fwww.archdaily.com%2f1188272%2fica-miami-appoints-gensler-to-design-second-museum-building-in-miami-design-district&c=11590935494597735950&mkt=en-us",
+    "source_label": "Museum expansion signals",
+    "documents": [
+      {
+        "title": "ICA Miami Appoints Gensler to Design Second Museum Building in Miami Design District",
+        "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b166eb89433469daca6383354ef4afc&url=https%3a%2f%2fwww.archdaily.com%2f1188272%2fica-miami-appoints-gensler-to-design-second-museum-building-in-miami-design-district&c=11590935494597735950&mkt=en-us",
+        "kind": "Source article"
+      }
+    ],
+    "updated_at": "2026-12-07T08:30:48+00:00",
+    "evidence": [
+      {
+        "date": "Sun, 08 Nov 2026",
+        "kind": "Web source",
+        "title": "ICA Miami Appoints Gensler to Design Second Museum Building in Miami Design District",
+        "detail": "The Institute of Contemporary Art, Miami (ICA Miami) has appointed Gensler to lead the renovation and expansion of its second building in Miami's Design District, with the project scheduled to open in ...",
+        "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b166eb89433469daca6383354ef4afc&url=https%3a%2f%2fwww.archdaily.com%2f1188272%2fica-miami-appoints-gensler-to-design-second-museum-building-in-miami-design-district&c=11590935494597735950&mkt=en-us",
         "source_label": "Museum expansion signals",
         "strength": 62
       }
@@ -21142,174 +21310,6 @@
         "title": "Cultural Heritage @home",
         "detail": "Museums, opera houses and tourist attractions across Europe and the world are making more and more content available online to make the self-isolation and social distancing more enjoyable and relaxing ...",
         "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6ad7550d216d456f90544e0c2a022c11&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2fcultural-heritage-home&c=8716852889646728280&mkt=en-us",
-        "source_label": "EU cultural heritage funding",
-        "strength": 62
-      }
-    ]
-  },
-  {
-    "id": "search-9ba94349d8fca2276c",
-    "title": "Cultural Heritage @home",
-    "organization": "EU cultural heritage funding",
-    "country": "Europe",
-    "city": "",
-    "stage": "Signal",
-    "score": 40,
-    "confidence": 62,
-    "currency": "EUR",
-    "deadline": null,
-    "procurement_window": "Investigate",
-    "summary": "Museums, opera houses and tourist attractions across Europe and the world are making more and more content available online to make the self-isolation and social distancing more enjoyable and relaxing ...",
-    "fit_rationale": "Autonomous search matched museum / exhibition / interactive opportunity language.",
-    "pitch_angle": "Investigate the project owner, design team, funding and procurement route before outreach.",
-    "next_action": "Open the source and verify the project, owner and timing.",
-    "sample": false,
-    "verified": false,
-    "source_key": "search_pitch",
-    "external_id": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6ad6f527dbcf4178aa66ba4fc878d1f8&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2fcultural-heritage-home&c=8716852889646728280&mkt=en-us",
-    "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6ad6f527dbcf4178aa66ba4fc878d1f8&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2fcultural-heritage-home&c=8716852889646728280&mkt=en-us",
-    "source_label": "EU cultural heritage funding",
-    "documents": [
-      {
-        "title": "Cultural Heritage @home",
-        "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6ad6f527dbcf4178aa66ba4fc878d1f8&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2fcultural-heritage-home&c=8716852889646728280&mkt=en-us",
-        "kind": "Source article"
-      }
-    ],
-    "updated_at": "2026-10-20T04:59:19+00:00",
-    "evidence": [
-      {
-        "date": "Tue, 31 Mar 2020",
-        "kind": "Web source",
-        "title": "Cultural Heritage @home",
-        "detail": "Museums, opera houses and tourist attractions across Europe and the world are making more and more content available online to make the self-isolation and social distancing more enjoyable and relaxing ...",
-        "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6ad6f527dbcf4178aa66ba4fc878d1f8&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2fcultural-heritage-home&c=8716852889646728280&mkt=en-us",
-        "source_label": "EU cultural heritage funding",
-        "strength": 62
-      }
-    ]
-  },
-  {
-    "id": "search-77872be3cc8bd18a7b",
-    "title": "Cultural Heritage @home",
-    "organization": "EU cultural heritage funding",
-    "country": "Europe",
-    "city": "",
-    "stage": "Signal",
-    "score": 40,
-    "confidence": 62,
-    "currency": "EUR",
-    "deadline": null,
-    "procurement_window": "Investigate",
-    "summary": "Museums, opera houses and tourist attractions across Europe and the world are making more and more content available online to make the self-isolation and social distancing more enjoyable and relaxing ...",
-    "fit_rationale": "Autonomous search matched museum / exhibition / interactive opportunity language.",
-    "pitch_angle": "Investigate the project owner, design team, funding and procurement route before outreach.",
-    "next_action": "Open the source and verify the project, owner and timing.",
-    "sample": false,
-    "verified": false,
-    "source_key": "search_pitch",
-    "external_id": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6ad6993fd84046518d24bc450f4b7376&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2fcultural-heritage-home&c=8716852889646728280&mkt=en-us",
-    "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6ad6993fd84046518d24bc450f4b7376&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2fcultural-heritage-home&c=8716852889646728280&mkt=en-us",
-    "source_label": "EU cultural heritage funding",
-    "documents": [
-      {
-        "title": "Cultural Heritage @home",
-        "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6ad6993fd84046518d24bc450f4b7376&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2fcultural-heritage-home&c=8716852889646728280&mkt=en-us",
-        "kind": "Source article"
-      }
-    ],
-    "updated_at": "2026-10-19T22:27:11+00:00",
-    "evidence": [
-      {
-        "date": "Tue, 31 Mar 2020",
-        "kind": "Web source",
-        "title": "Cultural Heritage @home",
-        "detail": "Museums, opera houses and tourist attractions across Europe and the world are making more and more content available online to make the self-isolation and social distancing more enjoyable and relaxing ...",
-        "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6ad6993fd84046518d24bc450f4b7376&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2fcultural-heritage-home&c=8716852889646728280&mkt=en-us",
-        "source_label": "EU cultural heritage funding",
-        "strength": 62
-      }
-    ]
-  },
-  {
-    "id": "search-9dd52fdf36151b06d1",
-    "title": "Cultural Heritage @home",
-    "organization": "EU cultural heritage funding",
-    "country": "Europe",
-    "city": "",
-    "stage": "Signal",
-    "score": 40,
-    "confidence": 62,
-    "currency": "EUR",
-    "deadline": null,
-    "procurement_window": "Investigate",
-    "summary": "Museums, opera houses and tourist attractions across Europe and the world are making more and more content available online to make the self-isolation and social distancing more enjoyable and relaxing ...",
-    "fit_rationale": "Autonomous search matched museum / exhibition / interactive opportunity language.",
-    "pitch_angle": "Investigate the project owner, design team, funding and procurement route before outreach.",
-    "next_action": "Open the source and verify the project, owner and timing.",
-    "sample": false,
-    "verified": false,
-    "source_key": "search_pitch",
-    "external_id": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6ad61c03d2bc40cd89a2b11792640309&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2fcultural-heritage-home&c=8716852889646728280&mkt=en-us",
-    "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6ad61c03d2bc40cd89a2b11792640309&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2fcultural-heritage-home&c=8716852889646728280&mkt=en-us",
-    "source_label": "EU cultural heritage funding",
-    "documents": [
-      {
-        "title": "Cultural Heritage @home",
-        "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6ad61c03d2bc40cd89a2b11792640309&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2fcultural-heritage-home&c=8716852889646728280&mkt=en-us",
-        "kind": "Source article"
-      }
-    ],
-    "updated_at": "2026-10-19T13:32:51+00:00",
-    "evidence": [
-      {
-        "date": "Tue, 31 Mar 2020",
-        "kind": "Web source",
-        "title": "Cultural Heritage @home",
-        "detail": "Museums, opera houses and tourist attractions across Europe and the world are making more and more content available online to make the self-isolation and social distancing more enjoyable and relaxing ...",
-        "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6ad61c03d2bc40cd89a2b11792640309&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2fcultural-heritage-home&c=8716852889646728280&mkt=en-us",
-        "source_label": "EU cultural heritage funding",
-        "strength": 62
-      }
-    ]
-  },
-  {
-    "id": "search-50d02df36474972874",
-    "title": "Cultural Heritage @home",
-    "organization": "EU cultural heritage funding",
-    "country": "Europe",
-    "city": "",
-    "stage": "Signal",
-    "score": 40,
-    "confidence": 62,
-    "currency": "EUR",
-    "deadline": null,
-    "procurement_window": "Investigate",
-    "summary": "Museums, opera houses and tourist attractions across Europe and the world are making more and more content available online to make the self-isolation and social distancing more enjoyable and relaxing ...",
-    "fit_rationale": "Autonomous search matched museum / exhibition / interactive opportunity language.",
-    "pitch_angle": "Investigate the project owner, design team, funding and procurement route before outreach.",
-    "next_action": "Open the source and verify the project, owner and timing.",
-    "sample": false,
-    "verified": false,
-    "source_key": "search_pitch",
-    "external_id": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6ad5a2b1420a452381bc2f8439dae65c&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2fcultural-heritage-home&c=8716852889646728280&mkt=en-us",
-    "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6ad5a2b1420a452381bc2f8439dae65c&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2fcultural-heritage-home&c=8716852889646728280&mkt=en-us",
-    "source_label": "EU cultural heritage funding",
-    "documents": [
-      {
-        "title": "Cultural Heritage @home",
-        "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6ad5a2b1420a452381bc2f8439dae65c&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2fcultural-heritage-home&c=8716852889646728280&mkt=en-us",
-        "kind": "Source article"
-      }
-    ],
-    "updated_at": "2026-10-19T04:55:13+00:00",
-    "evidence": [
-      {
-        "date": "Tue, 31 Mar 2020",
-        "kind": "Web source",
-        "title": "Cultural Heritage @home",
-        "detail": "Museums, opera houses and tourist attractions across Europe and the world are making more and more content available online to make the self-isolation and social distancing more enjoyable and relaxing ...",
-        "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6ad5a2b1420a452381bc2f8439dae65c&url=https%3a%2f%2fdigital-strategy.ec.europa.eu%2fen%2fnews%2fcultural-heritage-home&c=8716852889646728280&mkt=en-us",
         "source_label": "EU cultural heritage funding",
         "strength": 62
       }

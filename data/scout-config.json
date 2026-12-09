@@ -35,49 +35,49 @@
         "name": "Norwegian museum funding",
         "market": "nb-NO",
         "country": "Norway",
-        "query": "(museum OR kultursenter OR vitensenter) (\"ny hovedutstilling\" OR \"digital formidling\" OR forprosjekt) (finansiering OR tildeling OR bevilgning)"
+        "query": "museum ny hovedutstilling"
       },
       {
-        "name": "Norwegian design and market engagement",
+        "name": "Norwegian exhibition funding",
         "market": "nb-NO",
         "country": "Norway",
-        "query": "(museum OR kultursenter OR besøkssenter) (utstillingsdesign OR markedsdialog OR arkitektkonkurranse OR byggestart)"
+        "query": "museum ny utstilling finansiering"
       },
       {
         "name": "Danish exhibition development",
         "market": "da-DK",
         "country": "Denmark",
-        "query": "museum (\"ny udstilling\" OR udstillingsdesign) (bevilling OR finansiering OR udvikling)"
+        "query": "museum ny udstilling"
       },
       {
         "name": "Swedish exhibition development",
         "market": "sv-SE",
         "country": "Sweden",
-        "query": "museum (\"ny basutställning\" OR \"ny utställning\") (finansiering OR förstudie OR interaktiv)"
+        "query": "museum ny utställning"
       },
       {
         "name": "German permanent exhibitions",
         "market": "de-DE",
         "country": "Germany",
-        "query": "Museum Dauerausstellung (Förderung OR Gestaltungswettbewerb OR Baubeginn) (interaktiv OR multimedial OR Ausstellungsgestaltung)"
+        "query": "Museum neue Dauerausstellung"
       },
       {
         "name": "Dutch exhibition renewal",
         "market": "nl-NL",
         "country": "Netherlands",
-        "query": "(museum OR bezoekerscentrum) (\"nieuwe tentoonstelling\" OR herinrichting) (financiering OR tentoonstellingontwerp OR \"digitale beleving\")"
+        "query": "museum tentoonstelling vernieuwen"
       },
       {
         "name": "French permanent exhibitions",
         "market": "fr-FR",
         "country": "France",
-        "query": "musée (\"nouvelle exposition permanente\" OR rénovation) (financement OR scénographie OR \"médiation numérique\")"
+        "query": "musée nouvelle exposition permanente"
       },
       {
         "name": "Museum funding and masterplans",
         "market": "en-GB",
         "country": "",
-        "query": "(museum OR \"science centre\" OR \"visitor centre\") (\"funding secured\" OR masterplan OR \"design team appointed\") (\"new gallery\" OR \"permanent exhibition\" OR \"digital interpretation\")"
+        "query": "museum new gallery funding"
       }
     ],
     "gdelt_queries": [

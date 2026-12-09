@@ -63,7 +63,7 @@ buyer_history={x.get('buyer','').strip().lower():x for x in history.get('top_buy
 MUSEUM_TERMS=['museum','gallery','science centre','science center','visitor centre','visitor center','heritage centre','heritage center','aquarium','zoo','historic site']
 FIT_TERMS=['interactive','interactives','immersive','multimedia','audiovisual','audio visual','projection','projection mapping','digital exhibition','digital interactive','media production','media design','visitor guide','museum app','augmented reality','virtual reality','software development','hands-on','exhibit design','exhibition design','interpretive exhibit','visitor experience','exhibition build','scenography','museographic','interpretation']
 SIGNALS={
- 'funding':['funding approved','funding secured','grant awarded','capital funding','heritage fund','lottery funding','investment approved','funded by','million investment'],
+ 'funding':['funding approved','funding secured','grant awarded','grant for','capital funding','heritage fund','lottery funding','investment approved','funded by','million investment'],
  'design':['architect appointed','design team appointed','exhibition designer appointed','masterplan','master plan','concept design','design development','designer appointed','design competition'],
  'project':['new gallery','new museum','museum expansion','museum renovation','museum redevelopment','permanent exhibition','new exhibition','visitor centre','visitor center','science centre','science center','redevelopment','renovation'],
  'procurement':['market engagement','market consultation','prior information notice','supplier engagement','procurement planned','procurement pipeline','tender expected','request for information','pre-market'],
@@ -84,14 +84,14 @@ FIT_TERMS += [
     'digitale vermittlung', 'digitale beleving',
     'médiation numérique', 'multisensorisch', 'tentoonstellingsontwerp',
 ]
-SIGNALS['funding'] += ['bevilgning', 'tildelt støtte', 'gir støtte', 'får støtte', 'millioner',
+SIGNALS['funding'] += ['bevilgning', 'tildelt støtte', 'gir støtte', 'får støtte', 'millioner', 'kroner til', 'får midler',
                        'finansiering', 'bevilling', 'för finansiering', 'finansiering beviljad',
                        'förderung', 'financement', 'subvention', 'financiering']
 SIGNALS['design'] += ['forprosjekt', 'utstillingsdesign', 'arkitektkonkurranse',
                       'udstillingsdesign', 'förstudie', 'gestaltungswettbewerb', 'scénographie']
 SIGNALS['project'] += ['ny utstilling', 'ny hovedutstilling', 'ny basisutstilling',
                        'hovedutstillingen', 'stedsutviklingsprosjekt', 'ny permanent utstilling',
-                       'ny udstilling', 'ny basutställning', 'ny utställning', 'dauerausstellung',
+                       'ny udstilling', 'nyt museum', 'ny basutställning', 'ny utställning', 'dauerausstellung',
                        'nieuwe tentoonstelling', 'nouvelle exposition permanente']
 SIGNALS['procurement'] += ['markedsdialog', 'markedsundersøkelse', 'markedsdialogmøde',
                            'marktconsultatie', 'markterkundung', 'consultation préalable']
@@ -233,7 +233,7 @@ def enrich(row):
     if not urllib.parse.urlsplit(row['url']).path.lower().endswith('.pdf'):
         try:
             raw = get_text(row['url'], 5)
-            body = re.search(r'<(?:main|article)[\s>].*?</(?:main|article)>', raw, re.I | re.S)
+            body = re.search(r'<(main|article)[\s>].*?</\1\s*>', raw, re.I | re.S)
             excerpt = clean_html(body.group(0) if body else raw)[:6500]
             row = {**row, 'description': ' '.join(filter(None, (row.get('description'), excerpt)))}
         except Exception:

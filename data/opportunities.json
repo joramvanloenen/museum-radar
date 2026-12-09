@@ -175,7 +175,7 @@
         "kind": "Contract notice"
       }
     ],
-    "updated_at": "2026-12-09T09:25:00+00:00",
+    "updated_at": "2026-12-09T09:28:24+00:00",
     "evidence": [
       {
         "date": "",
@@ -218,7 +218,7 @@
         "kind": "Contract notice"
       }
     ],
-    "updated_at": "2026-12-09T09:24:58+00:00",
+    "updated_at": "2026-12-09T09:28:21+00:00",
     "evidence": [
       {
         "date": "",
@@ -261,7 +261,7 @@
         "kind": "Contract notice"
       }
     ],
-    "updated_at": "2026-12-09T09:24:52+00:00",
+    "updated_at": "2026-12-09T09:28:18+00:00",
     "evidence": [
       {
         "date": "",
@@ -2070,6 +2070,77 @@
         "source_url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6acc083b143b41a0a40e3bb14b5befd8&url=https%3a%2f%2fwww.mynewsdesk.com%2fno%2fkistefosmuseum%2fpressreleases%2fkistefos-museum-opened-new-visitor-centre-on-saturday-june-20th-3455162&c=6876426998342124081&mkt=en-ca",
         "source_label": "Visitor centre signals",
         "strength": 62
+      }
+    ]
+  },
+  {
+    "id": "agent-project-92c4510371986f3472",
+    "project_id": "project-92c4510371986f3472",
+    "title": "ROSKILDE MUSEUM SKAL HAVE NY UDSTILLING",
+    "organization": "mynewsdesk.com",
+    "country": "Denmark",
+    "city": "",
+    "stage": "Lead",
+    "score": 68,
+    "confidence": 76,
+    "currency": "EUR",
+    "deadline": null,
+    "procurement_window": "2–10 months",
+    "summary": "D. 16. september skruer Roskilde Museum ned for blusset og lukker den faste udstillingen for at skrue op for formidlingen og et nyt interaktivt udstillingsdesign, når museet i 2017 genåbner med en ... Pressemeddelelse — 31. August 2016 kl. 06:51 Del Del denne historie Kopier link Link kopieret! Download ROSKILDE MUSEUM SKAL HAVE NY UDSTILLING D. 16. september skruer Roskilde Museum ned for blusset og lukker den faste udstillingen for at skrue op for formidlingen og et nyt interaktivt udstillingsdesign, når museet i 2017 genåbner med en helt ny udstilling. Roskilde Museum skal have ny udstilling, og museet lukker derfor den faste udstilling fredag d, 16, september. Opbygningen af den nye udstilling er led i museumskoncernen ROMU's omfattende modernisering af sine besøgssteder, hvor bl.a. Lejre Museum genåbnede i marts 2016 med en helt ny interaktiv udstilling, og RAGNAROCK - museet for po",
+    "fit_rationale": "Upstream project intelligence matches patterns that historically precede museum exhibition, interactive, AV or interpretation procurement.",
+    "pitch_angle": "Qualify early: map project owner, funding, design team and likely specialist packages before formal procurement.",
+    "next_action": "Verify the strongest first-party source and watch for funding / capital approval, market engagement / procurement notice.",
+    "sample": false,
+    "verified": false,
+    "source_key": "research_agent",
+    "external_id": "project-92c4510371986f3472",
+    "source_url": "https://www.mynewsdesk.com/dk/romu/pressreleases/roskilde-museum-skal-have-ny-udstilling-1531030",
+    "source_label": "mynewsdesk.com",
+    "documents": [
+      {
+        "title": "ROSKILDE MUSEUM SKAL HAVE NY UDSTILLING",
+        "url": "https://www.mynewsdesk.com/dk/romu/pressreleases/roskilde-museum-skal-have-ny-udstilling-1531030",
+        "kind": "Source article"
+      }
+    ],
+    "updated_at": "2026-12-09T09:29:25+00:00",
+    "prediction": {
+      "window": "2–10 months",
+      "reason": "A defined project and active design phase suggest specialist packages are beginning to form.",
+      "signals": [
+        "design",
+        "project"
+      ],
+      "fit_terms": [
+        "interaktiv",
+        "udstillingsdesign"
+      ],
+      "source_count": 1,
+      "source_domains": [
+        "mynewsdesk.com"
+      ],
+      "source_diversity": 1,
+      "source_quality": 58,
+      "expected_next_signals": [
+        "funding / capital approval",
+        "market engagement / procurement notice"
+      ],
+      "risk_flags": [
+        "single-source signal",
+        "no first-party/official source yet"
+      ],
+      "opening_years": [],
+      "investment_signals": []
+    },
+    "evidence": [
+      {
+        "date": "Tue, 30 Aug 2016",
+        "kind": "Project signal",
+        "title": "ROSKILDE MUSEUM SKAL HAVE NY UDSTILLING",
+        "detail": "D. 16. september skruer Roskilde Museum ned for blusset og lukker den faste udstillingen for at skrue op for formidlingen og et nyt interaktivt udstillingsdesign, når museet i 2017 genåbner med en ... Pressemeddelelse — 31. August 2016 kl. 06:51 Del Del denne historie Kopier link Link kopieret! Download ROSKILDE MUSEUM SKAL HAVE NY UDSTILLING D. 16. september skruer Roskilde Museum ned for blusset og lukker den faste udstillingen for at skrue op for formidlingen og et nyt interaktivt udstillings",
+        "source_url": "https://www.mynewsdesk.com/dk/romu/pressreleases/roskilde-museum-skal-have-ny-udstilling-1531030",
+        "source_label": "mynewsdesk.com",
+        "strength": 67
       }
     ]
   },
@@ -14379,6 +14450,76 @@
     ],
     "watched": false,
     "verified": true
+  },
+  {
+    "id": "agent-project-9b9143e0ad3910b523",
+    "project_id": "project-9b9143e0ad3910b523",
+    "title": "Une nouvelle exposition interactive et ludique pour faire vivre l’histoire de la poste",
+    "organization": "lanouvelle.net",
+    "country": "France",
+    "city": "",
+    "stage": "Pitch",
+    "score": 48,
+    "confidence": 59,
+    "currency": "EUR",
+    "deadline": null,
+    "procurement_window": "3–15 months",
+    "summary": "Depuis peu, les visiteurs du Musée de l'Hôtel des Postes de Victoriaville ont accès à une toute nouvelle exposition permanente. Intitulée Complètement Timbré!, elle se veut ludique, interactive et acc ...",
+    "fit_rationale": "Upstream project intelligence matches patterns that historically precede museum exhibition, interactive, AV or interpretation procurement.",
+    "pitch_angle": "Qualify early: map project owner, funding, design team and likely specialist packages before formal procurement.",
+    "next_action": "Verify the strongest first-party source and watch for funding / capital approval, architect or exhibition-designer appointment.",
+    "sample": false,
+    "verified": false,
+    "source_key": "research_agent",
+    "external_id": "project-9b9143e0ad3910b523",
+    "source_url": "https://www.lanouvelle.net/culture/une-nouvelle-exposition-interactive-et-ludique-pour-faire-vivre-lhistoire-de-la-poste/",
+    "source_label": "lanouvelle.net",
+    "documents": [
+      {
+        "title": "Une nouvelle exposition interactive et ludique pour faire vivre l’histoire de la poste",
+        "url": "https://www.lanouvelle.net/culture/une-nouvelle-exposition-interactive-et-ludique-pour-faire-vivre-lhistoire-de-la-poste/",
+        "kind": "Source article"
+      }
+    ],
+    "updated_at": "2026-12-09T09:29:25+00:00",
+    "prediction": {
+      "window": "3–15 months",
+      "reason": "A real museum project plus relevant experience/media language makes this worth early qualification.",
+      "signals": [
+        "project"
+      ],
+      "fit_terms": [
+        "interactive"
+      ],
+      "source_count": 1,
+      "source_domains": [
+        "lanouvelle.net"
+      ],
+      "source_diversity": 1,
+      "source_quality": 58,
+      "expected_next_signals": [
+        "funding / capital approval",
+        "architect or exhibition-designer appointment",
+        "market engagement / procurement notice"
+      ],
+      "risk_flags": [
+        "single-source signal",
+        "no first-party/official source yet"
+      ],
+      "opening_years": [],
+      "investment_signals": []
+    },
+    "evidence": [
+      {
+        "date": "Fri, 04 Dec 2026",
+        "kind": "Project signal",
+        "title": "Une nouvelle exposition interactive et ludique pour faire vivre l’histoire de la poste",
+        "detail": "Depuis peu, les visiteurs du Musée de l'Hôtel des Postes de Victoriaville ont accès à une toute nouvelle exposition permanente. Intitulée Complètement Timbré!, elle se veut ludique, interactive et acc ...",
+        "source_url": "https://www.lanouvelle.net/culture/une-nouvelle-exposition-interactive-et-ludique-pour-faire-vivre-lhistoire-de-la-poste/",
+        "source_label": "lanouvelle.net",
+        "strength": 58
+      }
+    ]
   },
   {
     "id": "search-ba60b9018401da44ae",

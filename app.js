@@ -52,7 +52,7 @@ function migrateLocalData(){
     }
   }
 }
-async function load(){migrateLocalData();const [opps,sources,meta,history,discovered,researchMeta,projectGraph]=await Promise.all([fetch('./data/opportunities.json').then(r=>r.json()),fetch('./data/sources.json').then(r=>r.json()),fetch('./data/meta.json').then(r=>r.json()),fetch('./data/historical-intelligence.json').then(r=>r.json()).catch(()=>({})),fetch('./data/discovered-sources.json').then(r=>r.json()).catch(()=>[]),fetch('./data/research-agent-meta.json').then(r=>r.json()).catch(()=>({})),fetch('./data/project-graph.json').then(r=>r.json()).catch(()=>({}))]);state.opps=opps;state.sources=sources;state.meta=meta;state.history=history;state.discoveredSources=discovered;state.researchMeta=researchMeta;state.projectGraph=projectGraph;state.settings=store.get('radarSettings',{company_name:'Museum Radar',capability_profile:'Interactive museum experiences, physical-digital installations, projection, realtime 3D, sensors, playful learning.',weight_fit:25,weight_budget:10,weight_geo:10,weight_timing:15,weight_confidence:15,weight_strategy:25});render()}
+async function load(){migrateLocalData();const [opps,sources,meta,history,discovered,researchMeta,projectGraph,curated]=await Promise.all([fetch('./data/opportunities.json').then(r=>r.json()),fetch('./data/sources.json').then(r=>r.json()),fetch('./data/meta.json').then(r=>r.json()),fetch('./data/historical-intelligence.json').then(r=>r.json()).catch(()=>({})),fetch('./data/discovered-sources.json').then(r=>r.json()).catch(()=>[]),fetch('./data/research-agent-meta.json').then(r=>r.json()).catch(()=>({})),fetch('./data/project-graph.json').then(r=>r.json()).catch(()=>({})),fetch('./data/curated-leads.json').then(r=>r.json()).catch(()=>[])]);const records=new Map(opps.map(o=>[o.id,o]));for(const lead of curated)records.set(lead.id,lead);state.opps=[...records.values()];state.sources=sources;state.meta=meta;state.history=history;state.discoveredSources=discovered;state.researchMeta=researchMeta;state.projectGraph=projectGraph;state.settings=store.get('radarSettings',{company_name:'Museum Radar',capability_profile:'Interactive museum experiences, physical-digital installations, projection, realtime 3D, sensors, playful learning.',weight_fit:25,weight_budget:10,weight_geo:10,weight_timing:15,weight_confidence:15,weight_strategy:25});render()}
 function nav(){
   const desktop=[['overview','Overview'],['opportunities','Opportunities'],['future','Future Radar'],['pitch','Pitch Opportunities'],['organizations','Organizations'],['sources','Sources'],['scout','Scout'],['activity','Intelligence'],['settings','Settings']];
   return `<div class="sidebar"><div class="brand"><span class="brandword">Museum Radar</span></div><div class="nav">${desktop.map(([id,n])=>`<button class="${state.page===id?'active':''}" data-nav="${id}" aria-label="${n}" aria-current="${state.page===id?'page':'false'}">${n}</button>`).join('')}</div><div class="sidefoot">GitHub Pages edition<br><span class="status">● ${escapeHtml(state.meta.status||'Static')}</span></div></div>
@@ -95,14 +95,14 @@ function scout(){
     <div class="card source">
       <div class="row space"><span class="badge">Verified Tender Scout</span><span class="status">● Active</span></div>
       <h3>Official procurement</h3>
-      <p>GitHub Actions checks structured and official procurement sources every 6 hours. It can verify Live Tender and Pre-market records but does not invent predicted tenders.</p>
+      <p>GitHub Actions checks official procurement sources every 6 hours for Live Tender and Pre-market records.</p>
       <div class="muted">Last scan: ${escapeHtml(state.meta.last_scan_at||'not yet')}</div>
       ${state.meta.last_error?`<div class="notice">${escapeHtml(state.meta.last_error)}</div>`:''}
     </div>
     <div class="card source">
       <div class="row space"><span class="badge">Research Agent</span><span class="status">● ${researchStatus}</span></div>
       <h3>Web intelligence & prediction</h3>
-      <p>ChatGPT searches the wider web every 6 hours, correlates project breadcrumbs, predicts likely procurement windows, discovers new source platforms and writes meaningful changes back to Radar.</p>
+      <p>The scheduled Research Agent checks museum and funding announcements and searches local-language news for exhibition projects. It combines source evidence and tracks milestones that can precede specialist procurement.</p>
       <div class="muted">Last research: ${escapeHtml((r.last_run||'not yet').replace('T',' '))}</div>
       ${(r.errors||[]).length?`<div class="notice">${escapeHtml(r.errors.slice(0,3).join(' · '))}</div>`:''}
     </div>

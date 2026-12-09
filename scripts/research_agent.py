@@ -2,7 +2,14 @@
 import json, re, hashlib, urllib.request, urllib.parse, html as htmlmod, time
 from pathlib import Path
 from datetime import datetime, timezone
-from email.utils import parsedate_to_datetime
+from concurrent.futures import ThreadPoolExecutor
+from html.parser import HTMLParser
+from xml.etree import ElementTree
+
+from lead_records import (
+    CURATED, RESEARCH, canonical_url as url_key, curated_records, merge_project_records,
+    same_project, title_terms,
+)
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'data'
@@ -12,6 +19,7 @@ DISCOVERED=DATA/'discovered-sources.json'
 META=DATA/'research-agent-meta.json'
 GRAPH=DATA/'project-graph.json'
 HIST=DATA/'historical-intelligence.json'
+CFG=DATA/'scout-config.json'
 UA='MuseumRadarResearchAgent/0.6 (+GitHub Actions)'
 MAX_BYTES=350000
 
@@ -35,7 +43,7 @@ def clean_html(s):
     s=htmlmod.unescape(str(s or ''))
     s=re.sub(r'(?is)<(script|style).*?>.*?</\\1>',' ',s)
     s=re.sub(r'<[^>]+>',' ',s)
-    return re.sub(r'\\s+',' ',s).strip()
+    return re.sub(r'\s+',' ',s).strip()
 def request(url, accept='application/json', timeout=18):
     req=urllib.request.Request(url,headers={'User-Agent':UA,'Accept':accept})
     with urllib.request.urlopen(req,timeout=timeout) as r:
@@ -46,7 +54,6 @@ def get_text(url, timeout=15):
     return request(url,'text/html, application/xhtml+xml, */*',timeout).decode('utf-8','replace')
 
 history=load_json(HIST,{})
-existing=load_json(OPPS,[])
 known_sources=load_json(SOURCES,[])
 old_candidates=load_json(DISCOVERED,[])
 learned=[x.lower() for x in history.get('learned_terms',[])]
@@ -64,19 +71,45 @@ SIGNALS={
  'opening':['opening in','opens in','reopening in','completion in','scheduled to open','complete by']
 }
 NOISE=['now open','opens today','on display','tickets on sale','review:','what to see','things to do','best museums','museum deploys technology','museums deploy technology']
-STOP=set('the a an and or for of to in on at from with by new museum museums gallery galleries exhibition exhibitions project projects centre center visitor heritage redevelopment renovation expansion funding design tender procurement permanent planned plan plans'.split())
+PRIMARY_DOMAINS = {hostname(source['url']) for source in
+                   load_json(CFG, {}).get('research', {}).get('announcement_pages', [])}
+MUSEUM_TERMS += [
+    'museet', 'museene', 'kultursenter', 'vitensenter', 'museumssenter', 'besøkssenter',
+    'besökscentrum', 'oplevelsescenter', 'besøgscenter', 'bezoekerscentrum', 'kulturmuseum',
+    'museum voor', 'musée', 'centre d’interprétation',
+]
+FIT_TERMS += [
+    'digital formidling', 'digital tolkning', 'interaktiv', 'flersanselig',
+    'udstillingsdesign', 'utstillingsdesign', 'utstillingskonsept', 'multimedial',
+    'digitale vermittlung', 'digitale beleving',
+    'médiation numérique', 'multisensorisch', 'tentoonstellingsontwerp',
+]
+SIGNALS['funding'] += ['bevilgning', 'tildelt støtte', 'gir støtte', 'får støtte', 'millioner',
+                       'finansiering', 'bevilling', 'för finansiering', 'finansiering beviljad',
+                       'förderung', 'financement', 'subvention', 'financiering']
+SIGNALS['design'] += ['forprosjekt', 'utstillingsdesign', 'arkitektkonkurranse',
+                      'udstillingsdesign', 'förstudie', 'gestaltungswettbewerb', 'scénographie']
+SIGNALS['project'] += ['ny utstilling', 'ny hovedutstilling', 'ny basisutstilling',
+                       'hovedutstillingen', 'stedsutviklingsprosjekt', 'ny permanent utstilling',
+                       'ny udstilling', 'ny basutställning', 'ny utställning', 'dauerausstellung',
+                       'nieuwe tentoonstelling', 'nouvelle exposition permanente']
+SIGNALS['procurement'] += ['markedsdialog', 'markedsundersøkelse', 'markedsdialogmøde',
+                           'marktconsultatie', 'markterkundung', 'consultation préalable']
+SIGNALS['delivery'] += ['byggestart', 'byggstart', 'byggestartet', 'baubeginn', 'début des travaux']
 
 def words(text):
-    return {x for x in re.findall(r'[a-z0-9]{3,}',(text or '').lower()) if x not in STOP}
+    return title_terms(text or '')
+
 def sim(a,b):
     aa,bb=words(a),words(b)
     return len(aa&bb)/max(1,len(aa|bb))
 def normalize_org(s):
     s=re.sub(r'[^a-z0-9 ]+',' ',(s or '').lower())
-    return re.sub(r'\\s+',' ',s).strip()
+    return re.sub(r'\s+',' ',s).strip()
 def source_quality(url):
     d=hostname(url)
     if not d: return 35
+    if d in PRIMARY_DOMAINS: return 90
     if d.endswith('.gov') or '.gov.' in d or d.endswith('.gov.uk') or d.endswith('.europa.eu'): return 96
     if any(x in d for x in ['procure','tender','etender','ted.europa','boamp','simap','doffin','gebiz','udbud','evergabe']): return 93
     if any(x in d for x in ['museum','gallery','heritage','sciencecentre','sciencecenter','nationalpark']): return 86
@@ -84,8 +117,8 @@ def source_quality(url):
     return 58
 def org_from_title(title,url):
     patterns=[
-      r"((?:[A-Z][A-Za-z0-9&'’.-]+\\s+){0,7}(?:Museum|Museums|Gallery|Galleries|Science Centre|Science Center|Visitor Centre|Visitor Center|Aquarium|Zoo))",
-      r"((?:Royal|National|Imperial|Natural History|Science)\\s+(?:[A-Z][A-Za-z&'’.-]+\\s+){0,4}(?:Museum|Gallery|Centre|Center))"
+      r"((?:[A-Z][A-Za-z0-9&'’.-]+\s+){0,7}(?:Museum|Museums|Gallery|Galleries|Science Centre|Science Center|Visitor Centre|Visitor Center|Aquarium|Zoo))",
+      r"((?:Royal|National|Imperial|Natural History|Science)\s+(?:[A-Z][A-Za-z&'’.-]+\s+){0,4}(?:Museum|Gallery|Centre|Center))"
     ]
     for p in patterns:
         m=re.search(p,title or '')
@@ -98,8 +131,8 @@ def detect(text):
     low=(text or '').lower()
     tags=[tag for tag,terms in SIGNALS.items() if any(t in low for t in terms)]
     fits=sorted({t for t in FIT_TERMS if t in low})
-    years=sorted({int(x) for x in re.findall(r'\\b(202[6-9]|203[0-5])\\b',low)})
-    money=re.findall(r'(?:€|£|\\$)\\s?\\d[\\d,.]*(?:\\s?(?:m|million|bn|billion))?',text or '',re.I)[:3]
+    years=sorted({int(x) for x in re.findall(r'\b(202[6-9]|203[0-5])\b',low)})
+    money=re.findall(r'(?:€|£|\\$)\s?\d[\d,.]*(?:\s?(?:m|million|bn|billion))?',text or '',re.I)[:3]
     return tags,fits,years,money
 def score_item(title,desc,org=''):
     text=(title+' '+desc+' '+org).lower()
@@ -134,7 +167,7 @@ def bing_html_search(query, limit=12):
     raw=get_text(url,7)
     out=[]
     for block in re.findall("<li[^>]+class=[\"'][^\"']*b_algo[^\"']*[\"'][^>]*>.*?</li>",raw,re.I|re.S):
-        m=re.search("<h2[^>]*>\\s*<a[^>]+href=[\"']([^\"']+)[\"'][^>]*>(.*?)</a>",block,re.I|re.S)
+        m=re.search(r"<h2[^>]*>\s*<a[^>]+href=[\"']([^\"']+)[\"'][^>]*>(.*?)</a>",block,re.I|re.S)
         if not m: continue
         u=canonical_url(htmlmod.unescape(m.group(1)))
         sm=re.search(r'<p[^>]*>(.*?)</p>',block,re.I|re.S)
@@ -142,76 +175,138 @@ def bing_html_search(query, limit=12):
         if len(out)>=limit: break
     return out
 
-queries=[
- ('museum','museum'),
- ('science centre','"science centre"'),
- ('science center','"science center"'),
- ('visitor centre','"visitor centre"'),
- ('visitor center','"visitor center"')
-]
-watch_buyers=[]
-started=time.monotonic()
-errors=[]
-raw=[]
-seen=set()
-queries_ok=0
-queries_failed=0
+class AnnouncementLinks(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links = []
+        self.href = None
+        self.label = []
 
-def ingest(rows,label,buyer=None):
-    added=0
-    for r in rows:
-        u=r.get('url','')
-        if not u or u in seen: continue
-        org=buyer or org_from_title(r.get('title',''),u)
-        score,tags,fits=score_item(r.get('title',''),r.get('description',''),org)
-        if buyer and score<38:
-            text=(r.get('title','')+' '+r.get('description','')).lower()
-            if any(k in text for k in ['exhibition','gallery','interactive','immersive','multimedia','renovation','redevelopment','funding','procurement','masterplan']):
-                score=max(score,42)
-        if score<40: continue
-        seen.add(u); added+=1
-        raw.append({**r,'organization':org,'score':score,'signals':tags,'fit_terms':fits,'quality':source_quality(u),'query':label})
-    return added
+    def handle_starttag(self, tag, attrs):
+        if tag == 'a':
+            self.href = dict(attrs).get('href')
+            self.label = []
 
-for label,q in queries:
-    try:
-        rows=gdelt_search(q,200); queries_ok+=1; ingest(rows,label)
-    except Exception as e:
-        queries_failed+=1; errors.append(f'GDELT {label}: {e}')
+    def handle_data(self, data):
+        if self.href:
+            self.label.append(data)
 
-# Tiny fallback only if the global feed is unavailable or unusually thin.
-if len(raw)<8:
-    for label,q in [('museum projects','museum renovation funding exhibition'),('museum procurement','museum exhibition procurement')]:
+    def handle_endtag(self, tag):
+        if tag == 'a' and self.href:
+            self.links.append((self.href, ' '.join(' '.join(self.label).split())))
+            self.href = None
+
+
+def announcement_search(source):
+    archive = source['url']
+    parser = AnnouncementLinks()
+    parser.feed(get_text(archive, 6))
+    rows = []
+    for href, title in parser.links:
+        url = canonical_url(urllib.parse.urljoin(archive, href))
+        if (hostname(url) == hostname(archive) and url_key(url) != url_key(archive)
+                and re.search(source['article_path'], urllib.parse.urlsplit(url).path)):
+            if len(title.split()) >= 2:
+                rows.append({'url': url, 'title': title, 'description': '', 'engine': source['name'],
+                             'organization': source.get('organization'), 'country': source['country'],
+                             'primary': True})
+    return rows[:65]
+
+
+def bing_news_search(query, market, country):
+    params = urllib.parse.urlencode({'q': query, 'mkt': market, 'format': 'rss'})
+    root = ElementTree.fromstring(get_text('https://www.bing.com/news/search?' + params, 7))
+    rows = []
+    for item in root.findall('.//item')[:24]:
+        link = item.findtext('link') or ''
+        if hostname(link) == 'bing.com':
+            link = urllib.parse.parse_qs(urllib.parse.urlsplit(link).query).get('url', [''])[0]
+        if url_key(link):
+            rows.append({'title': clean_html(item.findtext('title')),
+                         'description': clean_html(item.findtext('description')),
+                         'url': canonical_url(link), 'date': item.findtext('pubDate') or '',
+                         'engine': 'Bing News', 'country': country})
+    return rows
+
+
+def enrich(row):
+    if not urllib.parse.urlsplit(row['url']).path.lower().endswith('.pdf'):
         try:
-            queries_ok+=1; ingest(bing_html_search(q,12),label+' fallback')
-        except Exception as e:
-            queries_failed+=1; errors.append(f'Bing {label}: {e}')
+            raw = get_text(row['url'], 5)
+            body = re.search(r'<(?:main|article)[\s>].*?</(?:main|article)>', raw, re.I | re.S)
+            excerpt = clean_html(body.group(0) if body else raw)[:6500]
+            row = {**row, 'description': ' '.join(filter(None, (row.get('description'), excerpt)))}
+        except Exception:
+            pass
+    return row
 
-# Enrich only the most promising few pages.
-for r in sorted(raw,key=lambda x:(x['score'],x['quality']),reverse=True)[:5]:
-    if r['url'].lower().endswith('.pdf'): continue
-    try:
-        txt=clean_html(get_text(r['url'],5))[:6500]
-        if txt:
-            sc,tags,fits=score_item(r['title'],r['description']+' '+txt,r['organization'])
-            r['score']=max(r['score'],sc)
-            r['signals']=sorted(set(r['signals']+tags))
-            r['fit_terms']=sorted(set(r['fit_terms']+fits))
-    except Exception:
-        pass
 
-# Cluster breadcrumbs into projects.
-clusters=[]
-for r in sorted(raw,key=lambda x:x['score'],reverse=True):
-    orgn=normalize_org(r['organization'])
-    best=None; strength=0
-    for c in clusters:
-        same=orgn and orgn==c['orgn'] and '.' not in orgn
-        s=sim(r['title'],c['seed']) + (0.35 if same else 0)
-        if (same and s>=0.45) or s>=0.52:
-            if s>strength: best,strength=c,s
-    if best: best['items'].append(r)
-    else: clusters.append({'orgn':orgn,'organization':r['organization'],'seed':r['title'],'items':[r]})
+def discover(config):
+    jobs = [(s['name'], announcement_search, (s,)) for s in config.get('announcement_pages', [])]
+    jobs += [(s['name'], bing_news_search, (s['query'], s['market'], s['country']))
+             for s in config.get('news_searches', [])]
+    jobs += [('GDELT ' + query, gdelt_search, (query, 35)) for query in config.get('gdelt_queries', [])]
+    candidates = {}
+    errors = []
+    successes = 0
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futures = [(label, pool.submit(fn, *args)) for label, fn, args in jobs]
+        for label, future in futures:
+            try:
+                rows = future.result()
+                successes += 1
+            except Exception as error:
+                errors.append(f'{label}: {error}')
+                continue
+            for row in rows:
+                key = url_key(row['url'])
+                if key:
+                    previous = candidates.get(key)
+                    if previous is None or (not previous.get('description') and row.get('description')):
+                        candidates[key] = {**(previous or {}), **row}
+                        if previous and previous.get('primary'):
+                            candidates[key].update(primary=True, organization=previous.get('organization'),
+                                                   country=previous['country'])
+        prepared = []
+        for row in candidates.values():
+            org = row.get('organization') or org_from_title(row['title'], row['url'])
+            score, tags, fits = score_item(row['title'], row.get('description', ''), org)
+            if score >= 38 or row.get('primary'):
+                prepared.append({**row, 'organization': org, 'score': score, 'signals': tags,
+                                 'fit_terms': fits, 'quality': source_quality(row['url'])})
+        # Publisher headlines often omit the actual exhibition remit. Read a bounded
+        # set of primary pages, giving project-bearing titles priority.
+        ranked = sorted(prepared, key=lambda row: (row['score'] + (15 if row.get('primary') else 0),
+                        row['quality']), reverse=True)
+        fresh = list(pool.map(enrich, ranked[:20])) + ranked[20:]
+    signals = []
+    for row in fresh:
+        score, tags, fits = score_item(row['title'], row.get('description', ''), row['organization'])
+        if score >= 40 and tags:
+            signals.append({**row, 'score': score, 'signals': tags, 'fit_terms': fits})
+    return signals, successes, errors
+
+
+def cluster_signals(raw):
+    clusters = []
+    for row in sorted(raw, key=lambda item: item['score'], reverse=True):
+        org = normalize_org(row['organization'])
+        best = None
+        strength = 0
+        for cluster in clusters:
+            same_org = org and org == cluster['orgn'] and '.' not in org
+            similarity = sim(row['title'], cluster['seed'])
+            if similarity >= .52 or (same_org and similarity >= .25):
+                rank = similarity + (.25 if same_org else 0)
+                if rank > strength:
+                    best, strength = cluster, rank
+        if best:
+            best['items'].append(row)
+        else:
+            clusters.append({'orgn': org, 'organization': row['organization'],
+                             'seed': row['title'], 'items': [row]})
+    return clusters
+
 
 def predict(tags,fits,domains,quality,years):
     t=set(tags)
@@ -236,87 +331,131 @@ def predict(tags,fits,domains,quality,years):
     if years and min(years)<=utcnow().year+1: conf+=4
     return stage,window,max(40,min(94,conf)),why
 
-projects=[]
-for c in clusters:
-    items=sorted(c['items'],key=lambda x:(x['score'],x['quality']),reverse=True)
-    text=' '.join(x['title']+' '+x.get('description','') for x in items)
-    tags,fits,years,money=detect(text)
-    domains=sorted({hostname(x['url']) for x in items if x.get('url')})
-    quality=round(sum(x['quality'] for x in items)/len(items))
-    stage,window,confidence,why=predict(tags,fits,len(domains),quality,years)
-    top=items[0]
-    opportunity_score=min(97,round(max(x['score'] for x in items)*.68+confidence*.32+min(6,max(0,len(domains)-1)*2)))
-    risks=[]
-    if len(domains)<2: risks.append('single-source signal')
-    if not any(source_quality('https://'+d)>=84 for d in domains): risks.append('no first-party/official source yet')
-    if not fits: risks.append('interactive/AV scope not explicit yet')
-    nexts=[]
-    if 'funding' not in tags: nexts.append('funding / capital approval')
-    if 'design' not in tags: nexts.append('architect or exhibition-designer appointment')
-    if 'procurement' not in tags: nexts.append('market engagement / procurement notice')
-    project_id='project-'+fp(c['orgn'],*sorted(words(c['seed']))[:8])
-    evidence=[{
-      'date':x.get('date','')[:16],'kind':'Project signal','title':x['title'][:220],
-      'detail':x.get('description','')[:500] or why,'source_url':x['url'],
-      'source_label':hostname(x['url']) or x.get('engine','Web'),'strength':min(95,round((x['quality']+confidence)/2))
-    } for x in items[:8]]
-    projects.append({
-      'id':'agent-'+project_id,'project_id':project_id,'title':top['title'][:240],'organization':c['organization'],
-      'country':'','city':'','stage':stage,'score':opportunity_score,'confidence':confidence,'currency':'EUR',
-      'deadline':None,'procurement_window':window,'summary':top.get('description','')[:900] or f'Potential museum project detected from {len(domains)} source domain(s).',
-      'fit_rationale':'Upstream project intelligence matches patterns that historically precede museum exhibition, interactive, AV or interpretation procurement.',
-      'pitch_angle':'Qualify early: map project owner, funding, design team and likely specialist packages before formal procurement.',
-      'next_action':'Verify the strongest first-party source and watch for '+', '.join(nexts[:2])+'.',
-      'sample':False,'verified':False,'source_key':'research_agent','external_id':project_id,
-      'source_url':top['url'],'source_label':hostname(top['url']) or 'Web source',
-      'documents':[{'title':x['title'][:160],'url':x['url'],'kind':'Source article'} for x in items[:5]],
-      'updated_at':now(),
-      'prediction':{'window':window,'reason':why,'signals':sorted(set(tags)),'fit_terms':fits[:12],
-        'source_count':len(evidence),'source_domains':domains,'source_diversity':len(domains),'source_quality':quality,
-        'expected_next_signals':nexts[:3],'risk_flags':risks,'opening_years':years[:3],'investment_signals':money},
-      'evidence':evidence
-    })
+def build_projects(raw):
+    projects=[]
+    for c in cluster_signals(raw):
+        items=sorted(c['items'],key=lambda x:(x['score'],x['quality']),reverse=True)
+        text=' '.join(x['title']+' '+x.get('description','') for x in items)
+        tags,fits,years,money=detect(text)
+        domains=sorted({hostname(x['url']) for x in items if x.get('url')})
+        quality=round(sum(x['quality'] for x in items)/len(items))
+        # A standalone funding/architecture story is a signal only until there is
+        # actual exhibition or visitor-experience evidence.
+        if not fits or not ({'project', 'design', 'procurement'} & set(tags)):
+            continue
+        stage,window,confidence,why=predict(tags,fits,len(domains),quality,years)
+        top=items[0]
+        opportunity_score=min(97,round(max(x['score'] for x in items)*.68+confidence*.32+min(6,max(0,len(domains)-1)*2)))
+        risks=[]
+        if len(domains)<2: risks.append('single-source signal')
+        if not any(source_quality('https://'+d)>=84 for d in domains): risks.append('no first-party/official source yet')
+        if not fits: risks.append('interactive/AV scope not explicit yet')
+        nexts=[]
+        if 'funding' not in tags: nexts.append('funding / capital approval')
+        if 'design' not in tags: nexts.append('architect or exhibition-designer appointment')
+        if 'procurement' not in tags: nexts.append('market engagement / procurement notice')
+        project_id='project-'+fp(c['orgn'],*sorted(words(c['seed']))[:8])
+        evidence=[{
+          'date':x.get('date','')[:16],'kind':'Project signal','title':x['title'][:220],
+          'detail':x.get('description','')[:500] or why,'source_url':x['url'],
+          'source_label':hostname(x['url']) or x.get('engine','Web'),'strength':min(95,round((x['quality']+confidence)/2))
+        } for x in items[:8]]
+        projects.append({
+          'id':'agent-'+project_id,'project_id':project_id,'title':top['title'][:240],'organization':c['organization'],
+          'country':top.get('country',''),'city':'','stage':stage,'score':opportunity_score,'confidence':confidence,'currency':'EUR',
+          'deadline':None,'procurement_window':window,'summary':top.get('description','')[:900] or f'Potential museum project detected from {len(domains)} source domain(s).',
+          'fit_rationale':'Upstream project intelligence matches patterns that historically precede museum exhibition, interactive, AV or interpretation procurement.',
+          'pitch_angle':'Qualify early: map project owner, funding, design team and likely specialist packages before formal procurement.',
+          'next_action':'Verify the strongest first-party source and '+('watch for '+', '.join(nexts[:2]) if nexts else 'confirm specialist package scope')+'.',
+          'sample':False,'verified':False,'source_key':'research_agent','external_id':project_id,
+          'source_url':top['url'],'source_label':hostname(top['url']) or 'Web source',
+          'documents':[{'title':x['title'][:160],'url':x['url'],'kind':'Source article'} for x in items[:5]],
+          'updated_at':now(),
+          'prediction':{'window':window,'reason':why,'signals':sorted(set(tags)),'fit_terms':fits[:12],
+            'source_count':len(evidence),'source_domains':domains,'source_diversity':len(domains),'source_quality':quality,
+            'expected_next_signals':nexts[:3],'risk_flags':risks,'opening_years':years[:3],'investment_signals':money},
+          'evidence':evidence
+        })
 
-projects=sorted(projects,key=lambda x:(x['confidence'],x['score'],x['prediction']['source_diversity']),reverse=True)[:60]
-non_agent=[o for o in existing if o.get('source_key')!='research_agent']
-OPPS.write_text(json.dumps(non_agent+projects,ensure_ascii=False,indent=2),encoding='utf8')
+    projects=sorted(projects,key=lambda x:(x['confidence'],x['score'],x['prediction']['source_diversity']),reverse=True)[:60]
+    return projects
 
-# Lightweight autonomous source discovery once per UTC day around midnight.
-known_domains={hostname(x.get('url','')) for x in known_sources if x.get('url')}
-cand={hostname(x.get('url','')):x for x in old_candidates if x.get('url')}
-if utcnow().hour<3 or not cand:
-    source_queries=['museum exhibition procurement portal','museum interactive tender platform','science centre procurement tender','heritage exhibition tender portal']
-    for q in source_queries:
-        try:
-            rows=bing_html_search(q,10); queries_ok+=1
-        except Exception as e:
-            queries_failed+=1; errors.append(f'Source discovery {q}: {e}'); continue
-        for r in rows:
-            d=hostname(r['url'])
-            text=(r['title']+' '+r.get('description','')).lower()
-            if not d or d in known_domains or d=='museuminsider.co.uk': continue
-            if not any(x in text for x in ['tender','procurement','rfp','contract','supplier','bid']): continue
-            if not any(x in text for x in ['museum','gallery','exhibition','heritage','science centre','visitor centre']): continue
-            c=cand.get(d) or {'name':d,'region':'Unknown','type':'Discovered source candidate','status':'Needs verification',
-              'url':'https://'+d,'notes':'Autonomously discovered while searching for museum/exhibition procurement sources.',
-              'confidence':40,'examples':[]}
-            urls={e.get('url') for e in c.get('examples',[])}
-            if r['url'] not in urls:
-                c['examples']=(c.get('examples',[])+[{'title':r['title'][:180],'url':r['url']}])[-5:]
-                c['confidence']=min(88,int(c.get('confidence',40))+8)
-            cand[d]=c
+def discover_source_candidates(errors):
+    # Lightweight autonomous source discovery once per UTC day around midnight.
+    known_domains={hostname(x.get('url','')) for x in known_sources if x.get('url')}
+    cand={hostname(x.get('url','')):x for x in old_candidates if x.get('url')}
+    if utcnow().hour<3 or not cand:
+        source_queries=['museum exhibition procurement portal','museum interactive tender platform','science centre procurement tender','heritage exhibition tender portal']
+        for q in source_queries:
+            try:
+                rows=bing_html_search(q,10)
+            except Exception as e:
+                errors.append(f'Source discovery {q}: {e}'); continue
+            for r in rows:
+                d=hostname(r['url'])
+                text=(r['title']+' '+r.get('description','')).lower()
+                if not d or d in known_domains or d=='museuminsider.co.uk': continue
+                if not any(x in text for x in ['tender','procurement','rfp','contract','supplier','bid']): continue
+                if not any(x in text for x in ['museum','gallery','exhibition','heritage','science centre','visitor centre']): continue
+                c=cand.get(d) or {'name':d,'region':'Unknown','type':'Discovered source candidate','status':'Needs verification',
+                  'url':'https://'+d,'notes':'Autonomously discovered while searching for museum/exhibition procurement sources.',
+                  'confidence':40,'examples':[]}
+                urls={e.get('url') for e in c.get('examples',[])}
+                if r['url'] not in urls:
+                    c['examples']=(c.get('examples',[])+[{'title':r['title'][:180],'url':r['url']}])[-5:]
+                    c['confidence']=min(88,int(c.get('confidence',40))+8)
+                cand[d]=c
 
-candidates=sorted(cand.values(),key=lambda x:(x.get('confidence',0),len(x.get('examples',[]))),reverse=True)[:40]
-DISCOVERED.write_text(json.dumps(candidates,ensure_ascii=False,indent=2),encoding='utf8')
-high=sum(1 for x in projects if x['confidence']>=75 and x['score']>=75)
-duration=round(time.monotonic()-started,1)
-status='healthy' if queries_ok>=8 and queries_failed<=max(3,queries_ok//3) else ('degraded' if queries_ok else 'failed')
-GRAPH.write_text(json.dumps({'generated_at':now(),'project_count':len(projects),'high_conviction':high,
- 'projects':[{'project_id':x['project_id'],'title':x['title'],'organization':x['organization'],'stage':x['stage'],
- 'score':x['score'],'confidence':x['confidence'],'procurement_window':x['procurement_window'],
- 'prediction':x['prediction'],'source_url':x['source_url']} for x in projects]},ensure_ascii=False,indent=2),encoding='utf8')
-META.write_text(json.dumps({'status':status,'last_run':now(),'duration_seconds':duration,'queries_ok':queries_ok,
- 'queries_failed':queries_failed,'raw_signals':len(raw),'project_clusters':len(projects),'predicted_leads_added':len(projects),
- 'high_conviction':high,'candidate_sources_found':len(candidates),'errors':errors[:20]},ensure_ascii=False,indent=2),encoding='utf8')
-print(json.dumps({'status':status,'duration_seconds':duration,'queries_ok':queries_ok,'queries_failed':queries_failed,
- 'raw_signals':len(raw),'projects':len(projects),'high_conviction':high,'candidate_sources':len(candidates),'errors':len(errors)}))
+    candidates=sorted(cand.values(),key=lambda x:(x.get('confidence',0),len(x.get('examples',[]))),reverse=True)[:40]
+    DISCOVERED.write_text(json.dumps(candidates,ensure_ascii=False,indent=2),encoding='utf8')
+    return candidates
+
+def write_json(path, value):
+    pending = path.with_suffix('.tmp')
+    pending.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
+    pending.replace(path)
+
+
+def main():
+    started = time.monotonic()
+    config = load_json(CFG, {}).get('research', {})
+    raw, queries_ok, errors = discover(config)
+    queries_failed = len(errors)
+    projects = build_projects(raw)
+    existing = json.loads(OPPS.read_text(encoding='utf8'))
+    curated = curated_records(DATA)
+    merged = merge_project_records(existing, projects, curated)
+    merged.sort(key=lambda o: (o.get('score', 0), o.get('updated_at') or ''), reverse=True)
+    if merged != existing:
+        write_json(OPPS, merged)
+        scout_meta = load_json(DATA / 'meta.json', {})
+        scout_meta['total_opportunities'] = len(merged)
+        write_json(DATA / 'meta.json', scout_meta)
+    persisted = [o for o in merged if o.get('source_key') in {RESEARCH, CURATED}]
+
+    # Preserve the older graph-only projects as well as the opportunity store.
+    previous_graph = load_json(GRAPH, {}).get('projects', [])
+    graph = persisted + [
+        p for p in previous_graph
+        if not any(same_project(o, p) for o in persisted)
+    ]
+    high = sum(o.get('confidence', 0) >= 75 and o.get('score', 0) >= 75 for o in graph)
+    write_json(GRAPH, {'generated_at': now(), 'project_count': len(graph),
+                       'high_conviction': high, 'projects': graph})
+    candidates = discover_source_candidates(errors)
+    status = ('failed' if not queries_ok else
+              'degraded' if queries_failed or not raw else 'healthy')
+    new_ids = {o['id'] for o in persisted} - {o.get('id') for o in existing}
+    report = {
+        'status': status, 'mode': 'GitHub Actions Research Agent', 'last_run': now(),
+        'duration_seconds': round(time.monotonic() - started, 1),
+        'queries_ok': queries_ok, 'queries_failed': queries_failed, 'raw_signals': len(raw),
+        'project_clusters': len(graph), 'predicted_leads_added': len(new_ids),
+        'high_conviction': high, 'candidate_sources_found': len(candidates), 'errors': errors[:20],
+    }
+    write_json(META, report)
+    print(json.dumps(report, ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    main()

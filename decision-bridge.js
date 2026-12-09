@@ -33,6 +33,10 @@
     if(route==='CONTACT WINNER') action='Find the awarded main contractor and contact them about unassigned interactive/digital packages.';
     if(route==='DIRECT BID') action='Review eligibility and tender requirements now; this appears structured for a specialist interactive supplier.';
     if(route==='PITCH NOW') action='Approach the client/design team before specialist packages are fixed.';
+    if(o.source_key==='curated_lead'&&o.verified&&o.stage==='Lead'){
+      route='PITCH NOW';
+      action=o.next_action||action;
+    }
     if(route==='LOW FIT') action='Low specialist-interactive fit. Keep only if it exposes a useful downstream partner or package.';
     const urgency=o.expired?20:(o.stage==='Live Tender'?95:['Pre-market','Expected'].includes(o.stage)?75:o.stage==='Pitch'?70:50);
     const overall=clamp(capability*.34+access*.24+commercial*.18+strategic*.14+urgency*.10);

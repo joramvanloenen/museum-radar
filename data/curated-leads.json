@@ -1,0 +1,63 @@
+[
+  {
+    "id": "stiklestad-for-nye-tusen-aar",
+    "project_id": "project-stiklestad-for-nye-tusen-aar",
+    "external_id": "stiklestad-for-nye-tusen-aar",
+    "project_aliases": ["Stiklestadfortellinger", "Stiklestadfortællinger", "Stiklestad for a new millennium"],
+    "source_key": "curated_lead",
+    "title": "Stiklestad for nye tusen år",
+    "organization": "Museene Arven / Stiklestad Nasjonale Kultursenter",
+    "country": "Norway",
+    "city": "Verdal",
+    "stage": "Lead",
+    "score": 93,
+    "confidence": 90,
+    "verified": true,
+    "sample": false,
+    "currency": "NOK",
+    "deadline": null,
+    "procurement_window": "Specialist package timing unconfirmed",
+    "summary": "Museene Arven is redeveloping Stiklestad National Cultural Centre for Norway’s 2030 national jubilee. The new permanent exhibition, Stiklestadfortellinger, will use digital interpretation and historical illustrations to tell different accounts of the 1030 battle. The published NOK 420 million covers the overall project. The museum announced the main building contract with NCC Norge in October 2026. Specialist interactive and media production procurement remains unconfirmed.",
+    "fit_rationale": "The published exhibition concept calls for digital interpretation and a multisensory visitor experience. YIPP could contribute interactive storytelling, immersive audiovisual production or historical visualization.",
+    "pitch_angle": "Approach Torden & Lynild about joining the exhibition team as a specialist interactive media production partner. Ask which production packages are still being scoped.",
+    "next_action": "Ask Sebastian D. Tingkær at Torden & Lynild which interactive and digital media packages are still being scoped, and how the team plans to appoint specialist suppliers.",
+    "source_url": "https://stiklestad.no/stiklestad-for-nye-tusen-ar/",
+    "source_label": "Stiklestad Nasjonale Kultursenter",
+    "updated_at": "2026-12-09",
+    "contacts": [
+      {
+        "name": "Sebastian D. Tingkær",
+        "role": "Creative director, Torden & Lynild",
+        "email": "sebastian@tordenoglynild.net",
+        "phone": "+45 26 20 08 88",
+        "source_url": "https://tordenoglynild.net/kontakt"
+      },
+      {
+        "name": "Ingegerd Eggen",
+        "role": "Museum manager, Stiklestad Nasjonale Kultursenter",
+        "email": "ingegerd@museenearven.no",
+        "phone": "+47 474 89 060",
+        "source_url": "https://stiklestad.no/om-oss/kontakt/"
+      }
+    ],
+    "documents": [
+      {"title": "Official project and exhibition scope", "url": "https://stiklestad.no/stiklestad-for-nye-tusen-ar/", "kind": "Project page"},
+      {"title": "Exhibition design concept and team", "url": "https://tordenoglynild.net/project/stiklestadfortaellinger", "kind": "Design team"},
+      {"title": "Funding and NOK 420 million project budget", "url": "https://stiklestad.no/2026/03/sparebankstiftelsen-dnb-gir-10-millioner-til-stiklestad-for-nye-tusen-ar/", "kind": "Funding announcement"},
+      {"title": "Construction start and NCC contract", "url": "https://stiklestad.no/2026/10/byggestart-stiklestad-2026/", "kind": "Delivery update"},
+      {"title": "Funder confirms support for the new main exhibition", "url": "https://smnstiftelsen.no/nyheter/stiklestad-for-nye-tusen-ar/", "kind": "Funding announcement"}
+    ],
+    "prediction": {
+      "signals": ["funding", "design", "delivery"],
+      "fit_terms": ["digital interpretation", "immersive", "exhibition design"],
+      "opening_years": [2030],
+      "expected_next_signals": ["specialist production scope", "supplier engagement or procurement notice"],
+      "risk_flags": ["Specialist production scope, appointment route and timing unconfirmed"]
+    },
+    "evidence": [
+      {"kind": "Exhibition scope", "title": "Digital interpretation in the new main exhibition", "detail": "The museum describes a multisensory experience combining digital interpretation with illustrations grounded in historical sources.", "source_url": "https://stiklestad.no/stiklestad-for-nye-tusen-ar/", "source_label": "Stiklestad Nasjonale Kultursenter", "strength": 95},
+      {"kind": "Design", "title": "Exhibition concept and experience design team", "detail": "Torden & Lynild publishes the exhibition concept and credits Sopra Steria for experience design.", "source_url": "https://tordenoglynild.net/project/stiklestadfortaellinger", "source_label": "Torden & Lynild", "strength": 94},
+      {"kind": "Funding", "title": "Funding confirmed for the main exhibition", "detail": "Sparebankstiftelsen SMN announced NOK 10 million to help realize the new permanent exhibition for the 2030 jubilee.", "source_url": "https://smnstiftelsen.no/nyheter/stiklestad-for-nye-tusen-ar/", "source_label": "Sparebankstiftelsen SMN", "strength": 94}
+    ]
+  }
+]

@@ -22,6 +22,37 @@ window.renderModal=function(){
  if(actions){actions.classList.add('detailQuickActions');box.append(actions)}
  const resources=main.querySelector('.resourceList');
  if(resources){const first=resources.querySelector('a');if(first){const a=first.cloneNode(true);a.className='detailPrimarySource';a.textContent='Open original source ↗';box.append(a)}}
+ if(o.contacts?.length){
+  const section=document.createElement('section');
+  section.className='section';
+  const heading=document.createElement('h2');
+  heading.textContent='Project contacts';
+  section.append(heading);
+  const links=document.createElement('div');
+  links.className='resourceList';
+  for(const contact of o.contacts){
+    const row=document.createElement('div');
+    const name=document.createElement('strong');
+    name.textContent=contact.name;
+    row.append(name,document.createTextNode(' · '+contact.role),document.createElement('br'));
+    const email=document.createElement('a');
+    email.href='mailto:'+contact.email;
+    email.textContent=contact.email;
+    row.append(email);
+    if(contact.phone)row.append(document.createTextNode(' · '+contact.phone));
+    if(/^https?:\/\//i.test(contact.source_url)){
+      const source=document.createElement('a');
+      source.href=contact.source_url;
+      source.target='_blank';
+      source.rel='noopener noreferrer';
+      source.textContent='Official contact page ↗';
+      row.append(document.createElement('br'),source);
+    }
+    links.append(row);
+  }
+  section.append(links);
+  box.after(section);
+ }
  if(org)org.classList.add('detailOrg');
 };
 })();

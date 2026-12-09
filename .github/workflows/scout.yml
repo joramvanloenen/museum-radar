@@ -1,11 +1,13 @@
-name: Museum Radar Verified Tender Scout
+name: Museum Radar Scout
 
 on:
   workflow_dispatch:
   push:
     branches: ["main"]
     paths:
-      - "scripts/scout_static.py"
+      - "scripts/**"
+      - "tests/**"
+      - "data/curated-leads.json"
       - "data/scout-config.json"
       - "data/sources.json"
       - ".github/workflows/scout.yml"
@@ -31,19 +33,28 @@ jobs:
           python-version: "3.12"
 
       - name: Validate Scout code
-        run: python -m py_compile scripts/scout_static.py
+        run: python -m py_compile scripts/*.py
+
+      - name: Test lead discovery and retention
+        id: validation
+        run: python -m unittest discover -s tests
 
       - name: Refresh verified opportunity data
         continue-on-error: true
         timeout-minutes: 5
         run: python scripts/scout_static.py
 
-      - name: Persist verified intelligence
+      - name: Research early-stage museum projects
+        timeout-minutes: 2
+        run: python scripts/research_agent.py
+
+      - name: Persist radar intelligence
+        if: ${{ !cancelled() && steps.validation.outcome == 'success' }}
         run: |
           git config user.name "museum-radar-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/opportunities.json data/meta.json
+          git add data/{opportunities,meta,project-graph,research-agent-meta,discovered-sources}.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh verified radar intelligence"
+            git commit -m "chore: refresh radar intelligence"
             git push origin HEAD:main
           fi

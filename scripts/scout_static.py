@@ -3,6 +3,8 @@ import json, re, hashlib, urllib.request, urllib.parse, xml.etree.ElementTree as
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 
+from lead_records import CURATED, RESEARCH, PROJECT_STAGES, curated_records, merge_project_records, record_key
+
 ROOT=Path(__file__).resolve().parents[1]; DATA=ROOT/'data'
 OPPS=DATA/'opportunities.json'; META=DATA/'meta.json'; CFG=DATA/'scout-config.json'; HIST=DATA/'historical-intelligence.json'
 UA='MuseumRadar/0.3 (+GitHub Pages scout)'
@@ -277,91 +279,43 @@ def portal_category_search(base_url, source_key, source_name, country, cpv_codes
             if len(found)>=limit: return found
     return found
 
-def search_feed(query, name='', country='', mode='pitch', limit=40):
-    encoded=urllib.parse.quote_plus(query)
-    url=f'https://www.bing.com/news/search?q={encoded}&format=rss'
-    root=parse_xml(get_text(url))
-    out=[]
-    for i in root.findall('.//item')[:limit]:
-        title=(i.findtext('title') or '').strip()
-        desc=re.sub('<[^>]+>',' ',(i.findtext('description') or '')).strip()
-        link=(i.findtext('link') or '').strip()
-        pub=(i.findtext('pubDate') or '').strip()
-        if not link: 
+def merge(existing, incoming):
+    existing_by_key = {record_key(o): o for o in existing}
+    for record in incoming:
+        previous = existing_by_key.get(record_key(record), {})
+        for field in ('watched', 'rejected'):
+            if field in previous:
+                record[field] = previous[field]
+    trusted_tender_sources = {
+        'ted', 'contracts_finder', 'evergabe', 'tenderned', 'sell2wales',
+        'public_contracts_scotland', 'find_a_tender', 'etenders_ie', 'etendersni',
+    }
+    valid = []
+    for record in merge_project_records(existing, incoming, curated_records(DATA)):
+        source = record.get('source_key')
+        if record.get('sample') or not (record.get('source_url') or
+                any(e and e.get('source_url') for e in record.get('evidence', []))):
             continue
-        score,hits=relevance(title,desc,name)
-        if mode=='pitch':
-            early=['funding','renovation','expansion','new museum','new gallery','new permanent exhibition','visitor centre','visitor center','architect','appointed','masterplan','exhibition designer','scenography','redevelopment','redevelop','verbouwing','sanierung','rénovation']
-            score=min(92,score+8*sum(x in (title+' '+desc).lower() for x in early))
-        if score<25:
-            continue
-        stage=stage_from(title+' '+desc,'pitch')
-        if mode=='tender':
-            # Generic news/web search is discovery only. It may point us toward a real tender,
-            # but must never publish a formal tender without a trusted procurement-source record.
-            continue
-        if stage=='Live Tender':
-            stage='Pitch'
-        out.append({
-            'id':'search-'+fp(link,title),
-            'title':title or 'Museum opportunity',
-            'organization':name or 'Web discovery',
-            'country':country,
-            'city':'',
-            'stage':stage,
-            'score':min(score,92 if mode=='pitch' else 96),
-            'confidence':62 if mode=='pitch' else 72,
-            'currency':'EUR',
-            'deadline':None,
-            'procurement_window':'Investigate' if mode=='pitch' else None,
-            'summary':desc[:900] or 'Relevant opportunity discovered by autonomous search.',
-            'fit_rationale':'Autonomous search matched museum / exhibition / interactive opportunity language.',
-            'pitch_angle':'Investigate the project owner, design team, funding and procurement route before outreach.' if mode=='pitch' else 'Review the formal notice and participation requirements.',
-            'next_action':'Open the source and verify the project, owner and timing.' if mode=='pitch' else 'Open the source and verify scope, deadline and bidder requirements.',
-            'sample':False,
-            'verified':False if mode=='pitch' else True,
-            'source_key':'search_'+mode,
-            'external_id':link,
-            'source_url':link,
-            'source_label':name or 'Search result',
-            'documents':[{'title':title or 'Source article','url':link,'kind':classify_document(title,link,'Source article')}],
-            'updated_at':now(),
-            'evidence':[{'date':pub[:16],'kind':'Web source','title':title or 'Search result','detail':desc[:500],'source_url':link,'source_label':name or 'Search result','strength':62 if mode=='pitch' else 72}]
-        })
-    return out
+        if record.get('stage') in {'Live Tender', 'Pre-market'} and source not in trusted_tender_sources:
+            if source not in {RESEARCH, CURATED} or record['stage'] == 'Live Tender':
+                continue
+            record = {**record, 'stage': 'Expected'}
+        if source in trusted_tender_sources:
+            record['verified'] = True
+        elif source in {RESEARCH, 'search_pitch', 'rss'}:
+            record['verified'] = False
+        valid.append(record)
 
-def merge(existing,incoming):
-    bykey={}
-    for o in existing:
-        key=(o.get('source_key'),o.get('external_id')) if o.get('source_key') and o.get('external_id') else ('id',o.get('id'))
-        bykey[key]=o
-    created=0
-    for o in incoming:
-        key=(o.get('source_key'),o.get('external_id'))
-        if key in bykey:
-            old=bykey[key]; o['watched']=old.get('watched',False); bykey[key]=o
-        else:
-            bykey[key]=o; created+=1
-    vals=list(bykey.values())
-    verified=[]
-    for o in vals:
-        if o.get('sample'):
-            continue
-        has_source=bool(o.get('source_url')) or any((e or {}).get('source_url') for e in (o.get('evidence') or []))
-        if not has_source:
-            continue
-        trusted_tender_sources={'ted','contracts_finder','evergabe','tenderned','sell2wales','public_contracts_scotland','find_a_tender','etenders_ie','etendersni'}
-        if o.get('stage') in ['Live Tender','Pre-market'] and o.get('source_key') not in trusted_tender_sources:
-            continue
-        if o.get('source_key') in trusted_tender_sources:
-            o['verified']=True
-        elif o.get('source_key') in {'research_agent','search_pitch','rss'}:
-            o['verified']=False
-        else:
-            o['verified']=bool(o.get('verified',False))
-        verified.append(o)
-    live=sorted(verified,key=lambda x:(x.get('score',0),x.get('updated_at','')),reverse=True)[:500]
-    return live,created
+    rank = lambda o: (o.get('score', 0), o.get('updated_at') or '')
+    ordered = sorted(valid, key=rank, reverse=True)
+    retained = [o for o in ordered if o.get('source_key') in {CURATED, RESEARCH}
+                or o.get('watched') or o.get('rejected')
+                or (o.get('stage') in PROJECT_STAGES and o.get('verified'))]
+    protected_keys = {record_key(o) for o in retained}
+    rotating = [o for o in ordered if record_key(o) not in protected_keys]
+    merged = sorted(retained + rotating[:500], key=rank, reverse=True)
+    created = sum(record_key(o) not in existing_by_key for o in merged)
+    return merged, created
 
 def main():
     cfg=json.loads(CFG.read_text(encoding='utf8')); existing=json.loads(OPPS.read_text(encoding='utf8')); found=[]; errors=[]
@@ -383,11 +337,6 @@ def main():
     for feed in cfg.get('rss_feeds',[]):
         try: found.extend(rss(feed['url'],feed.get('name',''),feed.get('country',''),cfg.get('max_items_per_source',100)))
         except Exception as e: errors.append(f"RSS {feed.get('name',feed.get('url',''))}: {e}")
-    for search in cfg.get('search_queries',[]):
-        try:
-            found.extend(search_feed(search.get('query',''),search.get('name',''),search.get('country',''),search.get('mode','pitch'),40))
-        except Exception as e:
-            errors.append(f"Search {search.get('name',search.get('query',''))}: {e}")
     min_score=int(cfg.get('minimum_score',35))
     found=[o for o in found if o.get('score',0)>=min_score and o.get('source_url')]
     merged,created=merge(existing,found)

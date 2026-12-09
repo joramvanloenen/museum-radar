@@ -1,24 +1,17 @@
 {
-  "status": "healthy",
-  "mode": "ChatGPT Research Agent",
-  "architecture": "Web research runs in ChatGPT; GitHub Actions separately verifies structured procurement sources.",
-  "last_run": "2026-10-19T05:50:00Z",
-  "duration_seconds": null,
-  "bootstrap_run": false,
-  "queries_ok": 23,
-  "queries_failed": 0,
-  "raw_signals": 42,
-  "project_clusters": 24,
-  "predicted_leads_added": 4,
-  "high_conviction": 24,
-  "candidate_sources_found": 0,
-  "verified_source_discoveries": 0,
-  "errors": [],
-  "notes": [
-    "European focus: researched Germany, Belgium, Italy, Norway, Sweden and Denmark. Added Solingen Klingenmuseum, Malmö Art Museum, Gilleleje Museum and Naturrom Lygra as research-agent predicted intelligence.",
-    "Solingen official notice 695514-2026 is active exhibition design procurement; recorded as Pre-market specialist intelligence rather than duplicating as an interactive Live Tender.",
-    "Malmö current SEK 750m tender is construction, not a confirmed specialist interactive contract. Gilleleje design already awarded to KINN Studio. Naturrom Lygra interactive exhibition confirmed by Norwegian government funding documentation.",
-    "Belgium KMSKA Rubens already exists in opportunities. Italy Isola Bella Taormina multimedia museum procurement closed 18 September; not added as active. Germany IKAREUM interactive lot closed 8 September; not added as active. No reliable new standalone specialist tender found for Italy.",
-    "Existing opportunities, manual/Watch/Reject records and discovered procurement platforms preserved unchanged."
+  "status": "degraded",
+  "mode": "GitHub Actions Research Agent",
+  "last_run": "2026-12-09T09:26:29+00:00",
+  "duration_seconds": 86.7,
+  "queries_ok": 12,
+  "queries_failed": 2,
+  "raw_signals": 0,
+  "project_clusters": 27,
+  "predicted_leads_added": 0,
+  "high_conviction": 27,
+  "candidate_sources_found": 2,
+  "errors": [
+    "GDELT (museum OR \"science centre\") (\"permanent exhibition\" OR \"visitor experience\") (funding OR redevelopment): <urlopen error _ssl.c:994: The handshake operation timed out>",
+    "GDELT (museum OR \"visitor centre\") (\"design competition\" OR \"capital funding\") exhibition sourcecountry:norway: <urlopen error _ssl.c:994: The handshake operation timed out>"
   ]
 }

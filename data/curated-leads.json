@@ -18,7 +18,7 @@
     "deadline": null,
     "procurement_window": "Specialist package timing unconfirmed",
     "summary": "Museene Arven is redeveloping Stiklestad National Cultural Centre for Norway’s 2030 national jubilee. The new permanent exhibition, Stiklestadfortellinger, will use digital interpretation and historical illustrations to tell different accounts of the 1030 battle. The published NOK 420 million covers the overall project. The museum announced the main building contract with NCC Norge in October 2026. Specialist interactive and media production procurement remains unconfirmed.",
-    "fit_rationale": "The published exhibition concept calls for digital interpretation and a multisensory visitor experience. YIPP could contribute interactive storytelling, immersive audiovisual production or historical visualization.",
+    "fit_rationale": "The published exhibition concept calls for digital interpretation and a multisensory visitor experience. The exhibition concept calls for both digital and tactile interaction, including use of the existing Digital Olav Source platform. YIPP could contribute interactive storytelling and multisensory media production.",
     "pitch_angle": "Approach Torden & Lynild about joining the exhibition team as a specialist interactive media production partner. Ask which production packages are still being scoped.",
     "next_action": "Ask Sebastian D. Tingkær at Torden & Lynild which interactive and digital media packages are still being scoped, and how the team plans to appoint specialist suppliers.",
     "source_url": "https://stiklestad.no/stiklestad-for-nye-tusen-ar/",
@@ -42,6 +42,7 @@
     ],
     "documents": [
       {"title": "Official project and exhibition scope", "url": "https://stiklestad.no/stiklestad-for-nye-tusen-ar/", "kind": "Project page"},
+      {"title": "Stiklestadfortellinger concept report", "url": "https://www.mercell.com/m/file/GetFile.ashx?id=222347157&version=0#page=10", "kind": "Exhibition concept PDF"},
       {"title": "Exhibition design concept and team", "url": "https://tordenoglynild.net/project/stiklestadfortaellinger", "kind": "Design team"},
       {"title": "Funding and NOK 420 million project budget", "url": "https://stiklestad.no/2026/03/sparebankstiftelsen-dnb-gir-10-millioner-til-stiklestad-for-nye-tusen-ar/", "kind": "Funding announcement"},
       {"title": "Construction start and NCC contract", "url": "https://stiklestad.no/2026/10/byggestart-stiklestad-2026/", "kind": "Delivery update"},

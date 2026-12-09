@@ -68,6 +68,18 @@ class LeadRefreshTests(unittest.TestCase):
         self.assertEqual(result['confidence'], 90)
         self.assertEqual(len(result['evidence']), 2)
 
+    def test_fresh_search_listing_cannot_revive_old_publisher_story(self):
+        article = 'https://museum.example/old-project'
+        source = {'name': 'Search', 'query': 'new exhibition', 'market': 'en-GB', 'country': ''}
+        row = {'url': article, 'title': 'Museum confirms new permanent exhibition',
+               'description': 'Funding secured for an interactive exhibition.',
+               'date': agent.now(), 'engine': 'Bing News'}
+        body = '<meta property="article:published_time" content="2017-04-04">'
+        with patch.object(agent, 'bing_news_search', return_value=[row]):
+            with patch.object(agent, 'get_text', return_value=body):
+                signals, successes, errors = agent.discover({'news_searches': [source]})
+        self.assertEqual((signals, successes, errors), ([], 1, []))
+
     def test_publisher_archive_and_norwegian_scope_generate_early_lead(self):
         source = {
             'name': 'Norwegian museum archive', 'url': 'https://museum.example/aktuelt/',

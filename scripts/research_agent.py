@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 import json, re, hashlib, urllib.request, urllib.parse, html as htmlmod, time
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from xml.etree import ElementTree
@@ -70,7 +71,7 @@ SIGNALS={
  'delivery':['construction starts','work begins','fit-out','fit out','installation phase','fabrication'],
  'opening':['opening in','opens in','reopening in','completion in','scheduled to open','complete by']
 }
-NOISE=['now open','opens today','on display','tickets on sale','review:','what to see','things to do','best museums','museum deploys technology','museums deploy technology']
+NOISE=['now open','opens today','on display','est désormais ouverte','les visiteurs ont désormais accès','ont accès à une toute nouvelle exposition','ouvre ses portes aujourd’hui','har åbnet','har öppnat','er åpnet','jetzt geöffnet','tickets on sale','review:','what to see','things to do','best museums','museum deploys technology','museums deploy technology']
 PRIMARY_DOMAINS = {hostname(source['url']) for source in
                    load_json(CFG, {}).get('research', {}).get('announcement_pages', [])}
 MUSEUM_TERMS += [
@@ -225,8 +226,28 @@ def bing_news_search(query, market, country):
             rows.append({'title': clean_html(item.findtext('title')),
                          'description': clean_html(item.findtext('description')),
                          'url': canonical_url(link), 'date': item.findtext('pubDate') or '',
-                         'engine': 'Bing News', 'country': country})
+                         'engine': 'Bing News',
+                         'country': country if hostname(link).endswith('.' + market[-2:].lower()) else ''})
     return rows
+
+
+def publication_date(value):
+    value = value.strip()
+    if not value:
+        return None
+    try:
+        if re.fullmatch(r'\d{8}T\d{6}Z', value):
+            return datetime.strptime(value, '%Y%m%dT%H%M%SZ').date()
+        if re.match(r'^\d{4}-\d{2}-\d{2}', value):
+            return datetime.fromisoformat(value[:10]).date()
+        return parsedate_to_datetime(value).date()
+    except (ValueError, TypeError):
+        return None
+
+
+def is_recent(row, today):
+    date = publication_date(row.get('date', ''))
+    return date is None or today - timedelta(days=550) <= date <= today + timedelta(days=1)
 
 
 def enrich(row):
@@ -235,18 +256,29 @@ def enrich(row):
             raw = get_text(row['url'], 5)
             body = re.search(r'<(main|article)[\s>].*?</\1\s*>', raw, re.I | re.S)
             excerpt = clean_html(body.group(0) if body else raw)[:6500]
-            row = {**row, 'description': ' '.join(filter(None, (row.get('description'), excerpt)))}
+            published = re.search(
+                r'''(?:"datePublished"\s*:\s*["']|article:published_time["']\s+content=["'])(\d{4}-\d{2}-\d{2})''',
+                raw, re.I,
+            )
+            row = {**row, 'description': ' '.join(filter(None, (row.get('description'), excerpt))),
+                   'date': published.group(1) if published else row.get('date', '')}
         except Exception:
             pass
     return row
 
 
+def dismissed_project(record, dismissed):
+    return record.get('source_key', RESEARCH) == RESEARCH and url_key(record.get('source_url')) in dismissed
+
+
 def discover(config):
+    dismissed = {url_key(url) for url in config.get('dismissed_sources', {})}
     jobs = [(s['name'], announcement_search, (s,)) for s in config.get('announcement_pages', [])]
     jobs += [(s['name'], bing_news_search, (s['query'], s['market'], s['country']))
              for s in config.get('news_searches', [])]
     jobs += [('GDELT ' + query, gdelt_search, (query, 35)) for query in config.get('gdelt_queries', [])]
     candidates = {}
+    today = utcnow().date()
     errors = []
     successes = 0
     with ThreadPoolExecutor(max_workers=6) as pool:
@@ -260,7 +292,7 @@ def discover(config):
                 continue
             for row in rows:
                 key = url_key(row['url'])
-                if key:
+                if key and key not in dismissed and is_recent(row, today):
                     previous = candidates.get(key)
                     if previous is None or (not previous.get('description') and row.get('description')):
                         candidates[key] = {**(previous or {}), **row}
@@ -281,6 +313,8 @@ def discover(config):
         fresh = list(pool.map(enrich, ranked[:20])) + ranked[20:]
     signals = []
     for row in fresh:
+        if not is_recent(row, today):
+            continue
         score, tags, fits = score_item(row['title'], row.get('description', ''), row['organization'])
         if score >= 40 and tags:
             signals.append({**row, 'score': score, 'signals': tags, 'fit_terms': fits})
@@ -424,7 +458,9 @@ def main():
     projects = build_projects(raw)
     existing = json.loads(OPPS.read_text(encoding='utf8'))
     curated = curated_records(DATA)
-    merged = merge_project_records(existing, projects, curated)
+    dismissed = {url_key(url) for url in config.get('dismissed_sources', {})}
+    eligible = [o for o in existing if not dismissed_project(o, dismissed)]
+    merged = merge_project_records(eligible, projects, curated)
     merged.sort(key=lambda o: (o.get('score', 0), o.get('updated_at') or ''), reverse=True)
     if merged != existing:
         write_json(OPPS, merged)
@@ -437,7 +473,7 @@ def main():
     previous_graph = load_json(GRAPH, {}).get('projects', [])
     graph = persisted + [
         p for p in previous_graph
-        if not any(same_project(o, p) for o in persisted)
+        if not dismissed_project(p, dismissed) and not any(same_project(o, p) for o in persisted)
     ]
     high = sum(o.get('confidence', 0) >= 75 and o.get('score', 0) >= 75 for o in graph)
     write_json(GRAPH, {'generated_at': now(), 'project_count': len(graph),

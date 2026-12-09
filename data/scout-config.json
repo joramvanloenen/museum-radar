@@ -3,6 +3,10 @@
   "minimum_score": 35,
   "rss_feeds": [],
   "research": {
+    "dismissed_sources": {
+      "https://www.mynewsdesk.com/dk/romu/pressreleases/roskilde-museum-skal-have-ny-udstilling-1531030": "2016 press release for a 2017 reopening",
+      "https://www.lanouvelle.net/culture/une-nouvelle-exposition-interactive-et-ludique-pour-faire-vivre-lhistoire-de-la-poste/": "Exhibition already open to visitors in December 2026"
+    },
     "announcement_pages": [
       {
         "name": "Stiklestad museum announcements",

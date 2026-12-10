@@ -175,7 +175,7 @@
         "kind": "Contract notice"
       }
     ],
-    "updated_at": "2026-12-09T11:39:15+00:00",
+    "updated_at": "2026-12-10T03:18:19+00:00",
     "evidence": [
       {
         "date": "",
@@ -218,7 +218,7 @@
         "kind": "Contract notice"
       }
     ],
-    "updated_at": "2026-12-09T11:39:13+00:00",
+    "updated_at": "2026-12-10T03:18:17+00:00",
     "evidence": [
       {
         "date": "",
@@ -261,7 +261,7 @@
         "kind": "Contract notice"
       }
     ],
-    "updated_at": "2026-12-09T11:39:10+00:00",
+    "updated_at": "2026-12-10T03:18:15+00:00",
     "evidence": [
       {
         "date": "",
@@ -14384,6 +14384,80 @@
     ],
     "watched": false,
     "verified": true
+  },
+  {
+    "id": "agent-project-22427e656a471feb47",
+    "project_id": "project-22427e656a471feb47",
+    "title": "Dauerausstellung des DHM: Fakten und Interpretationen",
+    "organization": "Dauerausstellung des DHM",
+    "country": "Germany",
+    "city": "",
+    "stage": "Pitch",
+    "score": 48,
+    "confidence": 63,
+    "currency": "EUR",
+    "deadline": null,
+    "procurement_window": "3–15 months",
+    "summary": "Frühestens 2031 kann das Deutsche Historische Museum das Berliner Zeughaus wieder nutzen. Derweil nutzt das kommerzielle Deutschlandmuseum geschickt die Lücke. Startseite Kultur Künste Dauerausstellung des DHM: Fakten und Interpretationen {\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Startseite\",\"item\":\"https://taz.de/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Kultur\",\"item\":\"https://taz.de/Kultur/!p4639/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Künste\",\"item\":\"https://taz.de/Kultur/Kuenste/!p4642/\"},{\"@type\":\"ListItem\",\"position\":4,\"name\":\"Dauerausstellung des DHM: Fakten und Interpretationen\",\"item\":\"https://taz.de/Dauerausstellung-des-DHM/!6235831/\"}]} 8905000 6235831 Dauerausstellung des DHM : Fakten und Interpretationen Frühestens 2031 kann das Deutsche Historische Museum das Berliner Zeughaus wieder nutzen. ",
+    "fit_rationale": "Upstream project intelligence matches patterns that historically precede museum exhibition, interactive, AV or interpretation procurement.",
+    "pitch_angle": "Qualify early: map project owner, funding, design team and likely specialist packages before formal procurement.",
+    "next_action": "Verify the strongest first-party source and watch for funding / capital approval, architect or exhibition-designer appointment.",
+    "sample": false,
+    "verified": false,
+    "source_key": "research_agent",
+    "external_id": "project-22427e656a471feb47",
+    "source_url": "https://taz.de/Dauerausstellung-des-DHM/!6235831/",
+    "source_label": "taz.de",
+    "documents": [
+      {
+        "title": "Dauerausstellung des DHM: Fakten und Interpretationen",
+        "url": "https://taz.de/Dauerausstellung-des-DHM/!6235831/",
+        "kind": "Source article"
+      }
+    ],
+    "updated_at": "2026-12-10T03:19:31+00:00",
+    "prediction": {
+      "window": "3–15 months",
+      "reason": "A real museum project plus relevant experience/media language makes this worth early qualification.",
+      "signals": [
+        "project"
+      ],
+      "fit_terms": [
+        "interpretation"
+      ],
+      "source_count": 1,
+      "source_domains": [
+        "taz.de"
+      ],
+      "source_diversity": 1,
+      "source_quality": 58,
+      "expected_next_signals": [
+        "funding / capital approval",
+        "architect or exhibition-designer appointment",
+        "market engagement / procurement notice"
+      ],
+      "risk_flags": [
+        "single-source signal",
+        "no first-party/official source yet"
+      ],
+      "opening_years": [
+        2026,
+        2027,
+        2031
+      ],
+      "investment_signals": []
+    },
+    "evidence": [
+      {
+        "date": "2026-12-09",
+        "kind": "Project signal",
+        "title": "Dauerausstellung des DHM: Fakten und Interpretationen",
+        "detail": "Frühestens 2031 kann das Deutsche Historische Museum das Berliner Zeughaus wieder nutzen. Derweil nutzt das kommerzielle Deutschlandmuseum geschickt die Lücke. Startseite Kultur Künste Dauerausstellung des DHM: Fakten und Interpretationen {\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Startseite\",\"item\":\"https://taz.de/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Kultur\",\"item\":\"https://taz.de/Kultur/!p4639/\"},{\"@type\":\"ListIt",
+        "source_url": "https://taz.de/Dauerausstellung-des-DHM/!6235831/",
+        "source_label": "taz.de",
+        "strength": 60
+      }
+    ]
   },
   {
     "id": "search-ba60b9018401da44ae",

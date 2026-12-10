@@ -1,16 +1,20 @@
 {
   "status": "degraded",
   "mode": "GitHub Actions Research Agent",
-  "last_run": "2026-12-09T11:40:27+00:00",
-  "duration_seconds": 70.6,
-  "queries_ok": 12,
-  "queries_failed": 2,
+  "last_run": "2026-12-10T03:19:31+00:00",
+  "duration_seconds": 70.3,
+  "queries_ok": 8,
+  "queries_failed": 6,
   "raw_signals": 2,
-  "project_clusters": 27,
-  "predicted_leads_added": 0,
+  "project_clusters": 28,
+  "predicted_leads_added": 1,
   "high_conviction": 27,
   "candidate_sources_found": 2,
   "errors": [
+    "Swedish exhibition development: not well-formed (invalid token): line 1, column 41",
+    "Dutch exhibition renewal: not well-formed (invalid token): line 1, column 41",
+    "French permanent exhibitions: not well-formed (invalid token): line 1, column 41",
+    "Museum funding and masterplans: not well-formed (invalid token): line 1, column 41",
     "GDELT (museum OR \"science centre\") (\"permanent exhibition\" OR \"visitor experience\") (funding OR redevelopment): <urlopen error _ssl.c:994: The handshake operation timed out>",
     "GDELT (museum OR \"visitor centre\") (\"design competition\" OR \"capital funding\") exhibition sourcecountry:norway: <urlopen error _ssl.c:994: The handshake operation timed out>"
   ]

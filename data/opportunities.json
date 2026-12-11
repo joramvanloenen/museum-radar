@@ -175,7 +175,7 @@
         "kind": "Contract notice"
       }
     ],
-    "updated_at": "2026-12-10T23:02:10+00:00",
+    "updated_at": "2026-12-11T15:21:04+00:00",
     "evidence": [
       {
         "date": "",
@@ -188,6 +188,48 @@
       }
     ],
     "watched": false
+  },
+  {
+    "id": "sell2wales-dec687425",
+    "title": "CAF468-26 Creative Design and Media Services – Preliminary Market Engagement",
+    "organization": "Cafcass",
+    "country": "United Kingdom",
+    "city": "",
+    "stage": "Pre-market",
+    "score": 98,
+    "confidence": 93,
+    "currency": "GBP",
+    "deadline": null,
+    "procurement_window": "Pre-market",
+    "summary": "Official procurement listing discovered in a museum / exhibition / AV category.",
+    "fit_rationale": "Official procurement notice matched museum, exhibition, AV or interactive experience terms.",
+    "pitch_angle": "Review the official notice and decide whether to bid directly or with a delivery partner.",
+    "next_action": "Open the official procurement notice and review scope, documents, deadline and eligibility.",
+    "sample": false,
+    "verified": true,
+    "source_key": "sell2wales",
+    "external_id": "DEC687425",
+    "source_url": "https://www.sell2wales.gov.wales/search/show/search_view.aspx?ID=DEC687425&amp;catID=",
+    "source_label": "Sell2Wales museum exhibition",
+    "documents": [
+      {
+        "title": "Official procurement notice",
+        "url": "https://www.sell2wales.gov.wales/search/show/search_view.aspx?ID=DEC687425&amp;catID=",
+        "kind": "Contract notice"
+      }
+    ],
+    "updated_at": "2026-12-11T15:21:04+00:00",
+    "evidence": [
+      {
+        "date": "",
+        "kind": "Procurement",
+        "title": "Official procurement listing",
+        "detail": "11/12/2026 CAF468-26 Creative Design and Media Services – Preliminary Market Engagement Reference No: DEC687425 Published By: Cafcass Deadline Date: 09-Jan-27 Notice Type: Unknown",
+        "source_url": "https://www.sell2wales.gov.wales/search/show/search_view.aspx?ID=DEC687425&amp;catID=",
+        "source_label": "Sell2Wales museum exhibition",
+        "strength": 93
+      }
+    ]
   },
   {
     "id": "sell2wales-jun631313",
@@ -218,7 +260,7 @@
         "kind": "Contract notice"
       }
     ],
-    "updated_at": "2026-12-10T23:02:09+00:00",
+    "updated_at": "2026-12-11T15:21:02+00:00",
     "evidence": [
       {
         "date": "",
@@ -261,7 +303,7 @@
         "kind": "Contract notice"
       }
     ],
-    "updated_at": "2026-12-10T23:02:06+00:00",
+    "updated_at": "2026-12-11T15:20:57+00:00",
     "evidence": [
       {
         "date": "",
@@ -14415,7 +14457,7 @@
         "kind": "Source article"
       }
     ],
-    "updated_at": "2026-12-10T23:02:52+00:00",
+    "updated_at": "2026-12-11T15:22:27+00:00",
     "prediction": {
       "window": "3–15 months",
       "reason": "A real museum project plus relevant experience/media language makes this worth early qualification.",

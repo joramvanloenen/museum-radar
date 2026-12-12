@@ -1,17 +1,16 @@
 {
   "status": "degraded",
   "mode": "GitHub Actions Research Agent",
-  "last_run": "2026-12-12T09:44:53+00:00",
-  "duration_seconds": 56.3,
-  "queries_ok": 11,
-  "queries_failed": 3,
+  "last_run": "2026-12-12T12:32:55+00:00",
+  "duration_seconds": 74.5,
+  "queries_ok": 12,
+  "queries_failed": 2,
   "raw_signals": 3,
   "project_clusters": 28,
   "predicted_leads_added": 0,
   "high_conviction": 27,
   "candidate_sources_found": 2,
   "errors": [
-    "Sparebankstiftelsen SMN news: <urlopen error [Errno 101] Network is unreachable>",
     "GDELT (museum OR \"science centre\") (\"permanent exhibition\" OR \"visitor experience\") (funding OR redevelopment): <urlopen error _ssl.c:994: The handshake operation timed out>",
     "GDELT (museum OR \"visitor centre\") (\"design competition\" OR \"capital funding\") exhibition sourcecountry:norway: <urlopen error _ssl.c:994: The handshake operation timed out>"
   ]

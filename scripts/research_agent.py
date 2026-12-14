@@ -153,9 +153,16 @@ def score_item(title,desc,org=''):
     return max(0,min(96,score)),tags,fits
 
 def gdelt_search(query, limit=60):
+    import urllib.error
     params={'query':query,'mode':'artlist','format':'json','maxrecords':min(limit,250),'timespan':'6months','sort':'datedesc'}
     url='https://api.gdeltproject.org/api/v2/doc/doc?'+urllib.parse.urlencode(params)
-    raw=get_json(url,7)
+    try:
+        raw = get_json(url, 10)
+    except (TimeoutError, ConnectionError, urllib.error.URLError) as exc:
+        if getattr(exc, 'code', None) not in (None, 429, 500, 502, 503, 504):
+            raise
+        time.sleep(6)
+        raw = get_json(url, 14)
     out=[]
     for x in raw.get('articles',[])[:limit]:
         u=canonical_url(x.get('url',''))

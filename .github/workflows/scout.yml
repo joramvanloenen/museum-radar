@@ -24,7 +24,7 @@ concurrency:
 jobs:
   scout:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
 
@@ -40,17 +40,29 @@ jobs:
         run: python -m unittest discover -s tests
 
       - name: Refresh verified opportunity data
+        id: scan
         continue-on-error: true
         timeout-minutes: 5
         run: python scripts/scout_static.py
 
       - name: Research early-stage museum projects
-        timeout-minutes: 2
+        timeout-minutes: 4
         run: python scripts/research_agent.py
 
       - name: Persist radar intelligence
-        if: ${{ !cancelled() && steps.validation.outcome == 'success' }}
+        if: success()
         run: |
+          python - <<'PY'
+          import json, pathlib
+          def read(name):
+              return json.loads(pathlib.Path(f'data/{name}.json').read_text())
+          records = read('opportunities')
+          if not isinstance(records, list) or not records:
+              raise SystemExit('Refusing to publish an empty feed')
+          report = read('research-agent-meta')
+          if report['status'] != 'healthy':
+              print(f"::warning::Research {report['status']}, {report['queries_failed']} queries failed")
+          PY
           git config user.name "museum-radar-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/{opportunities,meta,project-graph,research-agent-meta,discovered-sources}.json
@@ -58,3 +70,8 @@ jobs:
             git commit -m "chore: refresh radar intelligence"
             git push origin HEAD:main
           fi
+
+      - name: Check scan and research outcomes
+        run: |
+          test "${{ steps.scan.outcome }}" = success
+          python -c "import json,sys; sys.exit(json.load(open('data/research-agent-meta.json'))['status']=='failed')"

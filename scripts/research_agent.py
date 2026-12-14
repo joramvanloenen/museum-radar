@@ -152,17 +152,39 @@ def score_item(title,desc,org=''):
     if bh: score += min(12,2*bh.get('high',0)+bh.get('adjacent',0))
     return max(0,min(96,score)),tags,fits
 
+import threading
+
+_gdelt_lock = threading.Lock()
+_next_gdelt = 0.0
+
+def paced_gdelt(url, timeout):
+    global _next_gdelt
+    with _gdelt_lock:
+        delay = _next_gdelt - time.monotonic()
+        if delay > 0:
+            time.sleep(delay)
+        _next_gdelt = time.monotonic() + 6
+        return get_json(url, timeout)
+
+def project_news(query, limit):
+    try:
+        return gdelt_search(query, limit)
+    except (OSError, ValueError) as error:
+        print(f'::warning::GDELT unavailable ({error}), using Bing News')
+        terms = query.replace('sourcecountry:norway', 'Norway')
+        return bing_news_search(terms, 'en-GB', '')
+
 def gdelt_search(query, limit=60):
     import urllib.error
     params={'query':query,'mode':'artlist','format':'json','maxrecords':min(limit,250),'timespan':'6months','sort':'datedesc'}
     url='https://api.gdeltproject.org/api/v2/doc/doc?'+urllib.parse.urlencode(params)
     try:
-        raw = get_json(url, 10)
+        raw = paced_gdelt(url, 10)
     except (TimeoutError, ConnectionError, urllib.error.URLError) as exc:
         if getattr(exc, 'code', None) not in (None, 429, 500, 502, 503, 504):
             raise
-        time.sleep(6)
-        raw = get_json(url, 14)
+        time.sleep(10)
+        raw = paced_gdelt(url, 14)
     out=[]
     for x in raw.get('articles',[])[:limit]:
         u=canonical_url(x.get('url',''))
@@ -223,7 +245,18 @@ def announcement_search(source):
 
 def bing_news_search(query, market, country):
     params = urllib.parse.urlencode({'q': query, 'mkt': market, 'format': 'rss'})
-    root = ElementTree.fromstring(get_text('https://www.bing.com/news/search?' + params, 7))
+    for attempt in range(2):
+        try:
+            xml = get_text('https://www.bing.com/news/search?' + params, 9)
+            root = ElementTree.fromstring(xml)
+            if root.find('channel') is None:
+                raise ValueError('Missing RSS channel')
+            break
+        except (ElementTree.ParseError, OSError, ValueError):
+            if attempt:
+                raise
+            time.sleep(3)
+            params += '&setlang=' + urllib.parse.quote(market[:2])
     rows = []
     for item in root.findall('.//item')[:24]:
         link = item.findtext('link') or ''
@@ -283,7 +316,7 @@ def discover(config):
     jobs = [(s['name'], announcement_search, (s,)) for s in config.get('announcement_pages', [])]
     jobs += [(s['name'], bing_news_search, (s['query'], s['market'], s['country']))
              for s in config.get('news_searches', [])]
-    jobs += [('GDELT ' + query, gdelt_search, (query, 35)) for query in config.get('gdelt_queries', [])]
+    jobs += [('GDELT ' + query, project_news, (query, 35)) for query in config.get('gdelt_queries', [])]
     candidates = {}
     today = utcnow().date()
     errors = []

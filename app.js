@@ -52,10 +52,25 @@ function migrateLocalData(){
     }
   }
 }
-async function load(){migrateLocalData();const [opps,sources,meta,history,discovered,researchMeta,projectGraph,curated]=await Promise.all([fetch('./data/opportunities.json').then(r=>r.json()),fetch('./data/sources.json').then(r=>r.json()),fetch('./data/meta.json').then(r=>r.json()),fetch('./data/historical-intelligence.json').then(r=>r.json()).catch(()=>({})),fetch('./data/discovered-sources.json').then(r=>r.json()).catch(()=>[]),fetch('./data/research-agent-meta.json').then(r=>r.json()).catch(()=>({})),fetch('./data/project-graph.json').then(r=>r.json()).catch(()=>({})),fetch('./data/curated-leads.json').then(r=>r.json()).catch(()=>[])]);const records=new Map(opps.map(o=>[o.id,o]));for(const lead of curated)records.set(lead.id,lead);state.opps=[...records.values()];state.sources=sources;state.meta=meta;state.history=history;state.discoveredSources=discovered;state.researchMeta=researchMeta;state.projectGraph=projectGraph;state.settings=store.get('radarSettings',{company_name:'Museum Radar',capability_profile:'Interactive museum experiences, physical-digital installations, projection, realtime 3D, sensors, playful learning.',weight_fit:25,weight_budget:10,weight_geo:10,weight_timing:15,weight_confidence:15,weight_strategy:25});render()}
+async function readRadarData(path) {
+  const response = await fetch(path, {cache:'no-cache'});
+  if (!response.ok) throw new Error(path + ' (HTTP ' + response.status + ')');
+  return response.json();
+}
+
+function scanLabel(iso) {
+  const stamp = Date.parse(iso);
+  if (!Number.isFinite(stamp)) return 'Scan time unavailable';
+  const display = new Date(stamp).toLocaleString(undefined, {
+    day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'
+  });
+  return (Date.now() - stamp > 8 * 3600000 ? '⚠ Scan overdue · ' : 'Last scan · ') + display;
+}
+
+async function load(){migrateLocalData();const [opps,sources,meta,history,discovered,researchMeta,projectGraph,curated]=await Promise.all([readRadarData('./data/opportunities.json'),readRadarData('./data/sources.json'),readRadarData('./data/meta.json'),readRadarData('./data/historical-intelligence.json').catch(()=>({})),readRadarData('./data/discovered-sources.json').catch(()=>[]),readRadarData('./data/research-agent-meta.json').catch(()=>({})),readRadarData('./data/project-graph.json').catch(()=>({})),readRadarData('./data/curated-leads.json').catch(()=>[])]);const records=new Map(opps.map(o=>[o.id,o]));for(const lead of curated)records.set(lead.id,lead);state.opps=[...records.values()];state.sources=sources;state.meta=meta;state.history=history;state.discoveredSources=discovered;state.researchMeta=researchMeta;state.projectGraph=projectGraph;state.settings=store.get('radarSettings',{company_name:'Museum Radar',capability_profile:'Interactive museum experiences, physical-digital installations, projection, realtime 3D, sensors, playful learning.',weight_fit:25,weight_budget:10,weight_geo:10,weight_timing:15,weight_confidence:15,weight_strategy:25});render()}
 function nav(){
   const desktop=[['overview','Overview'],['opportunities','Opportunities'],['future','Future Radar'],['pitch','Pitch Opportunities'],['organizations','Organizations'],['sources','Sources'],['scout','Scout'],['activity','Intelligence'],['settings','Settings']];
-  return `<div class="sidebar"><div class="brand"><span class="brandword">Museum Radar</span></div><div class="nav">${desktop.map(([id,n])=>`<button class="${state.page===id?'active':''}" data-nav="${id}" aria-label="${n}" aria-current="${state.page===id?'page':'false'}">${n}</button>`).join('')}</div><div class="sidefoot">GitHub Pages edition<br><span class="status">● ${escapeHtml(state.meta.status||'Static')}</span></div></div>
+  return `<div class="sidebar"><div class="brand"><span class="brandword">Museum Radar</span></div><div class="nav">${desktop.map(([id,n])=>`<button class="${state.page===id?'active':''}" data-nav="${id}" aria-label="${n}" aria-current="${state.page===id?'page':'false'}">${n}</button>`).join('')}</div><div class="sidefoot">${escapeHtml(scanLabel(state.meta.last_scan_at))}<br><span class="status">${escapeHtml(state.meta.last_error ? 'Scout warnings' : 'Research · ' + (state.researchMeta.status || 'unknown'))}</span></div></div>
   <nav class="mobileNav" aria-label="Primary">
     <button data-nav="overview" class="${state.page==='overview'?'active':''}"><span class="mIcon">⌂</span><span>Home</span></button>
     <button data-nav="opportunities" class="${state.page==='opportunities'?'active':''}"><span class="mIcon">◎</span><span>Leads</span></button>
@@ -96,7 +111,7 @@ function scout(){
       <div class="row space"><span class="badge">Verified Tender Scout</span><span class="status">● Active</span></div>
       <h3>Official procurement</h3>
       <p>GitHub Actions checks official procurement sources every 6 hours for Live Tender and Pre-market records.</p>
-      <div class="muted">Last scan: ${escapeHtml(state.meta.last_scan_at||'not yet')}</div>
+      <div class="muted">${escapeHtml(scanLabel(state.meta.last_scan_at))}</div>
       ${state.meta.last_error?`<div class="notice">${escapeHtml(state.meta.last_error)}</div>`:''}
     </div>
     <div class="card source">

@@ -256,7 +256,9 @@ def bing_news_search(query, market, country):
             if attempt:
                 raise
             time.sleep(3)
-            params += '&setlang=' + urllib.parse.quote(market[:2])
+            alternate = 'en-GB' if market != 'en-GB' else 'en-US'
+            print(f'::warning::Retrying {market} news via {alternate} with original search terms')
+            params = urllib.parse.urlencode({'q': query, 'mkt': alternate, 'format': 'rss'})
     rows = []
     for item in root.findall('.//item')[:24]:
         link = item.findtext('link') or ''

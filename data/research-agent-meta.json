@@ -1,16 +1,14 @@
 {
-  "status": "degraded",
+  "status": "healthy",
   "mode": "GitHub Actions Research Agent",
-  "last_run": "2026-12-14T09:53:20+00:00",
-  "duration_seconds": 85.5,
-  "queries_ok": 13,
-  "queries_failed": 1,
-  "raw_signals": 2,
+  "last_run": "2026-12-14T09:55:55+00:00",
+  "duration_seconds": 97.7,
+  "queries_ok": 14,
+  "queries_failed": 0,
+  "raw_signals": 3,
   "project_clusters": 28,
   "predicted_leads_added": 0,
   "high_conviction": 27,
   "candidate_sources_found": 2,
-  "errors": [
-    "German permanent exhibitions: not well-formed (invalid token): line 1, column 41"
-  ]
+  "errors": []
 }

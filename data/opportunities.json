@@ -175,7 +175,7 @@
         "kind": "Contract notice"
       }
     ],
-    "updated_at": "2026-12-16T12:26:28+00:00",
+    "updated_at": "2026-12-16T18:23:13+00:00",
     "evidence": [
       {
         "date": "",
@@ -218,7 +218,7 @@
         "kind": "Contract notice"
       }
     ],
-    "updated_at": "2026-12-16T12:26:28+00:00",
+    "updated_at": "2026-12-16T18:23:13+00:00",
     "evidence": [
       {
         "date": "",
@@ -260,7 +260,7 @@
         "kind": "Contract notice"
       }
     ],
-    "updated_at": "2026-12-16T12:26:26+00:00",
+    "updated_at": "2026-12-16T18:23:12+00:00",
     "evidence": [
       {
         "date": "",
@@ -303,7 +303,7 @@
         "kind": "Contract notice"
       }
     ],
-    "updated_at": "2026-12-16T12:26:23+00:00",
+    "updated_at": "2026-12-16T18:23:09+00:00",
     "evidence": [
       {
         "date": "",
@@ -14457,7 +14457,7 @@
         "kind": "Source article"
       }
     ],
-    "updated_at": "2026-12-16T12:28:23+00:00",
+    "updated_at": "2026-12-16T18:24:26+00:00",
     "prediction": {
       "window": "3–15 months",
       "reason": "A real museum project plus relevant experience/media language makes this worth early qualification.",
@@ -21556,5 +21556,52 @@
         "strength": 62
       }
     ]
+  },
+  {
+    "id": "cf-1e3a56e269d7431780",
+    "title": "GB-London: London Museum- Board Member Recruitment Partner",
+    "organization": "London Musem",
+    "country": "United Kingdom",
+    "city": "",
+    "stage": "Live Tender",
+    "score": 35,
+    "confidence": 82,
+    "currency": "GBP",
+    "deadline": "2027-01-15",
+    "procurement_window": null,
+    "summary": "London Museum, acting on behalf of the Greater London Authority, seeks to appoint an executive search and recruitment partner to identify and recruit new Board Governors, including candidates with the potential to become Chair of the Board from July 2027.\r\n\r\nAdditional information: The contracting authority considers that this contract may be suitable for economic operators that are small or medium enterprises (SMEs). However, any selection of tenderers will be based solely on the criteria set out for the procurement.The contracting authority considers that this contract may be suitable for economic operators that are small or medium enterprises (SMEs). However, any selection of tenderers will be based solely on the criteria set out for the procurement documents.",
+    "fit_rationale": "Matched museum / exhibition / visitor-experience language.",
+    "pitch_angle": "Review the procurement notice and qualification requirements.",
+    "next_action": "Open source and triage scope, budget, deadline and bidder requirements.",
+    "sample": false,
+    "source_key": "contracts_finder",
+    "external_id": "ocds-b5fd17-2d65420f-b2a3-4632-91a3-d354a4554d4c",
+    "source_url": "https://www.contractsfinder.service.gov.uk/Notice/9440c0f9-a9f1-43da-ae6c-1f814a9ef1ca",
+    "source_label": "Contracts Finder notice",
+    "documents": [
+      {
+        "title": "Opportunity notice on Contracts Finder",
+        "url": "https://www.contractsfinder.service.gov.uk/Notice/9440c0f9-a9f1-43da-ae6c-1f814a9ef1ca",
+        "kind": "tenderNotice"
+      },
+      {
+        "title": "Please follow this link to view the notice.",
+        "url": "https://www.delta-esourcing.com/tenders/UK-GB-London:-London-Museum--Board-Member-Recruitment-Partner/W84C8EPN8W",
+        "kind": "tenderNotice"
+      }
+    ],
+    "updated_at": "2026-12-16T18:23:07+00:00",
+    "evidence": [
+      {
+        "date": "2026-12-16",
+        "kind": "Procurement",
+        "title": "Contracts Finder notice detected",
+        "detail": "Automated discovery. Verify against the original procurement notice.",
+        "source_url": "https://www.contractsfinder.service.gov.uk/Notice/9440c0f9-a9f1-43da-ae6c-1f814a9ef1ca",
+        "source_label": "Contracts Finder notice",
+        "strength": 82
+      }
+    ],
+    "verified": true
   }
 ]

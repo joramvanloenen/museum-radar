@@ -1,16 +1,14 @@
 {
   "status": "degraded",
   "mode": "GitHub Actions Research Agent",
-  "last_run": "2026-12-21T06:41:56+00:00",
-  "duration_seconds": 100.2,
-  "queries_ok": 13,
-  "queries_failed": 1,
-  "raw_signals": 1,
+  "last_run": "2026-12-21T12:29:08+00:00",
+  "duration_seconds": 89.4,
+  "queries_ok": 14,
+  "queries_failed": 0,
+  "raw_signals": 0,
   "project_clusters": 28,
   "predicted_leads_added": 0,
   "high_conviction": 27,
   "candidate_sources_found": 2,
-  "errors": [
-    "Sparebankstiftelsen SMN news: <urlopen error [Errno 101] Network is unreachable>"
-  ]
+  "errors": []
 }

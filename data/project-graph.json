@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-27T12:28:50+00:00",
-  "project_count": 28,
+  "generated_at": "2026-12-27T18:25:33+00:00",
+  "project_count": 29,
   "high_conviction": 27,
   "projects": [
     {
@@ -577,6 +577,78 @@
           "source_url": "https://www.louvre.fr/en/support-the-louvre/major-projects/renovations-and-refurbishments",
           "source_label": "Musée du Louvre",
           "strength": 96
+        }
+      ]
+    },
+    {
+      "id": "agent-project-937d11fb9f20778c95",
+      "project_id": "project-937d11fb9f20778c95",
+      "title": "Nyt vikingeunivers med lugte, lyde og lege - mest for børn",
+      "organization": "tvsyd.dk",
+      "country": "Denmark",
+      "city": "",
+      "stage": "Lead",
+      "score": 61,
+      "confidence": 73,
+      "currency": "EUR",
+      "deadline": null,
+      "procurement_window": "3–12 months",
+      "summary": "Riberødder bliver ikke bare er en ny udstilling på Museet Ribes Vikinger, men et sanseligt og interaktivt oplevelsesunivers. Her kan børn lege sig ind i vikingernes verden i Danmarks ældste by og ... Nyt vikingecenter for børn er på vej. Her kan børnene sanse sig tilbage til vikingetiden. Foto: Red Star 7. nov Finn Grahndin Artiklen er mere end 30 dage gammel Nyt vikingeunivers med lugte, lyde og lege - mest for børn Play ikon Pause ikon Læs op Et vuggende vikingeskib, levende handelsgader, travle værksteder, lugte, lyde og leg. Det er den verden, børn og deres voksne kan træde ind i på Museet Ribes Vikinger, når Riberødder – børnenes vikingeby åbner til påsken 2026. Projektet realiseres med millionstøtte fra en række fonde og er første skridt i en revitalisering af vikingemuseet i Danmarks ældste by - Med Riberødder vil vi vække nysgerrigheden hos nye generationer og vise, hvilken enest",
+      "fit_rationale": "Upstream project intelligence matches patterns that historically precede museum exhibition, interactive, AV or interpretation procurement.",
+      "pitch_angle": "Qualify early: map project owner, funding, design team and likely specialist packages before formal procurement.",
+      "next_action": "Verify the strongest first-party source and watch for architect or exhibition-designer appointment, market engagement / procurement notice.",
+      "sample": false,
+      "verified": false,
+      "source_key": "research_agent",
+      "external_id": "project-937d11fb9f20778c95",
+      "source_url": "https://www.tvsyd.dk/esbjerg/nyt-vikingeunivers-med-lugte-lyde-og-lege-mest-for-born-6d934",
+      "source_label": "tvsyd.dk",
+      "documents": [
+        {
+          "title": "Nyt vikingeunivers med lugte, lyde og lege - mest for børn",
+          "url": "https://www.tvsyd.dk/esbjerg/nyt-vikingeunivers-med-lugte-lyde-og-lege-mest-for-born-6d934",
+          "kind": "Source article"
+        }
+      ],
+      "updated_at": "2026-12-27T18:25:32+00:00",
+      "prediction": {
+        "window": "3–12 months",
+        "reason": "A funded museum project is moving beyond aspiration; specialist procurement often follows.",
+        "signals": [
+          "funding",
+          "project"
+        ],
+        "fit_terms": [
+          "interaktiv"
+        ],
+        "source_count": 1,
+        "source_domains": [
+          "tvsyd.dk"
+        ],
+        "source_diversity": 1,
+        "source_quality": 58,
+        "expected_next_signals": [
+          "architect or exhibition-designer appointment",
+          "market engagement / procurement notice"
+        ],
+        "risk_flags": [
+          "single-source signal",
+          "no first-party/official source yet"
+        ],
+        "opening_years": [
+          2026
+        ],
+        "investment_signals": []
+      },
+      "evidence": [
+        {
+          "date": "2025-11-07",
+          "kind": "Project signal",
+          "title": "Nyt vikingeunivers med lugte, lyde og lege - mest for børn",
+          "detail": "Riberødder bliver ikke bare er en ny udstilling på Museet Ribes Vikinger, men et sanseligt og interaktivt oplevelsesunivers. Her kan børn lege sig ind i vikingernes verden i Danmarks ældste by og ... Nyt vikingecenter for børn er på vej. Her kan børnene sanse sig tilbage til vikingetiden. Foto: Red Star 7. nov Finn Grahndin Artiklen er mere end 30 dage gammel Nyt vikingeunivers med lugte, lyde og lege - mest for børn Play ikon Pause ikon Læs op Et vuggende vikingeskib, levende handelsgader, trav",
+          "source_url": "https://www.tvsyd.dk/esbjerg/nyt-vikingeunivers-med-lugte-lyde-og-lege-mest-for-born-6d934",
+          "source_label": "tvsyd.dk",
+          "strength": 66
         }
       ]
     },
